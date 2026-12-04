@@ -1,0 +1,664 @@
+/* ============================================================
+   STYLES  —  colours and sizes live in js/content.js, not here.
+   ============================================================ */
+
+.lp {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: var(--bg);
+  color: var(--fg);
+  font: 14px/1.2 system-ui,sans-serif;
+  overflow: hidden;
+}
+
+.lp .top, .lp .bot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  padding: 0 24px;
+  background: var(--bg);
+}
+
+.lp .top {
+  top: 0;
+  height: var(--t);
+  justify-content: center;
+}
+
+.lp .bot {
+  z-index: 6;
+  bottom: 0;
+  height: var(--b);
+  justify-content: space-between;
+  gap: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.lp .nm {
+  font-family: 'Routed Gothic Wide',system-ui,sans-serif;
+  font-size: clamp(17px,2vw,26px);
+  line-height: 1;
+  letter-spacing: -.01em;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+}
+
+.lp a, .lp .lnk {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+  font: inherit;
+  cursor: pointer;
+  background: none;
+  border-top: 0;
+  border-left: 0;
+  border-right: 0;
+  padding: 0;
+}
+
+.lp a:hover, .lp .lnk:hover {
+  background: rgba(255,90,170,.25);
+}
+
+.lp a:focus-visible, .lp .lnk:focus-visible, .lp .nm:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.lp a.nm:hover {
+  background: none;
+}
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100001;
+  background: var(--bg);
+  color: var(--fg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity .6s ease;
+}
+
+.intro.out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.intro .ib {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  animation: introfade .6s ease both;
+}
+
+.intro .nm {
+  font-family: 'Routed Gothic Wide',system-ui,sans-serif;
+  font-size: 34px;
+  line-height: 1;
+}
+
+.intro svg {
+  width: clamp(190px,22vw,270px);
+  height: auto;
+  overflow: visible;
+}
+
+.intro path {
+  fill: none;
+  stroke: var(--fg);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: introdraw 1.9s cubic-bezier(.55,.1,.3,1) .45s forwards;
+}
+
+@keyframes introdraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes introfade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.lp .stage {
+  position: absolute;
+  top: var(--t);
+  bottom: var(--b);
+  left: 0;
+  right: 0;
+  overflow: hidden;
+  z-index: 1;
+}
+
+#sp .stage {
+  cursor: pointer;
+  user-select: none;
+}
+
+#sp.cx .stage {
+  cursor: none;
+}
+
+#sp .field {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  transition: opacity .35s ease;
+}
+
+#sp.po .field {
+  opacity: 0;
+}
+
+#sp .lgl {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: var(--t);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  visibility: hidden;
+}
+
+#sp .pw.vis {
+  overflow: visible;
+}
+
+#sp .pw {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--t);
+  bottom: var(--b);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#sp .pw.up {
+  top: 0;
+  bottom: 0;
+}
+
+#sp .free {
+  width: max-content;
+  transform: translateY(4%) rotate(var(--r,0deg));
+}
+
+#sp .free img, #sp .free video {
+  width: auto;
+  height: auto;
+  max-width: none;
+}
+
+#sp .pn.free.on {
+  transform: rotate(var(--r,0deg))!important;
+}
+
+#sp .pn {
+  position: absolute;
+  box-sizing: border-box;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .4s ease,transform .4s ease;
+}
+
+#sp .half {
+  background: var(--bg);
+  padding: var(--pad);
+}
+
+#sp .half.clr {
+  background: transparent;
+}
+
+#sp .half.l {
+  inset: 0 50% 0 0;
+  transform: translateX(-6%);
+}
+
+#sp .half.r {
+  inset: 0 0 0 50%;
+  transform: translateX(6%);
+}
+
+#sp .half.c {
+  inset: 0 25%;
+  transform: scale(.97);
+}
+
+#sp .env {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--t);
+  bottom: var(--b);
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .4s ease;
+}
+
+#sp .env.up {
+  top: 0;
+}
+
+#sp .env.on {
+  opacity: var(--eo,.5);
+}
+
+#sp .env img, #sp .env video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#sp .half img, #sp .half video {
+  width: 100%;
+  height: 100%;
+  object-fit: var(--fit);
+}
+
+#sp .full {
+  inset: 0;
+}
+
+#sp .full img, #sp .full video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#sp .over {
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: scale(.97);
+}
+
+#sp .over.rt {
+  justify-content: flex-end;
+  padding-right: var(--pr,0px);
+}
+
+#sp .over.rt img, #sp .over.rt video {
+  transform: translateX(var(--sx,0px));
+}
+
+#sp .over img, #sp .over video {
+  max-width: var(--ow,var(--ow-max));
+  max-height: var(--oh,var(--oh-max));
+  width: auto;
+  height: auto;
+}
+
+#sp .pn.on {
+  opacity: 1;
+  transform: none!important;
+}
+
+#sp img, #sp video {
+  display: block;
+}
+
+#sp .mid {
+  flex: 1;
+  text-align: center;
+}
+
+#sp .ttl {
+  margin-right: 12px;
+}
+
+#sp.po .mid {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#sp.po .pn {
+  visibility: hidden;
+  transition: opacity .4s ease,transform .4s ease,visibility 0s .35s;
+}
+
+#sp .pj {
+  position: absolute;
+  inset: 0;
+  z-index: 1000;
+  background: var(--bg);
+  overflow-y: auto;
+  cursor: default;
+  user-select: text;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .35s ease,visibility 0s .35s;
+}
+
+#sp .pj.open {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .35s ease;
+}
+
+#sp .pj .bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 16px 24px;
+  background: var(--bg);
+}
+
+#sp .in {
+  display: grid;
+  grid-template-columns: minmax(240px,30%) 1fr;
+  gap: 4vw;
+  padding: 2vh 24px 12vh;
+}
+
+#sp .tx {
+  position: sticky;
+  top: 64px;
+  align-self: start;
+}
+
+#sp h2 {
+  font-size: clamp(20px,2.4vw,32px);
+  font-weight: 500;
+  margin: 0 0 .4em;
+  letter-spacing: -.01em;
+}
+
+#sp .meta {
+  opacity: .6;
+  margin: 0 0 1.6em;
+}
+
+#sp .tx p {
+  max-width: 46ch;
+  font-size: 15px;
+  line-height: 1.5;
+  margin: 0 0 1em;
+}
+
+#sp .im {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-content: flex-start;
+}
+
+#sp .im figure {
+  margin: 0;
+  cursor: zoom-in;
+}
+
+#sp .im figure:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+#sp .pl {
+  display: flex;
+  gap: 20px;
+  margin-top: 1.4em;
+  font-size: 15px;
+}
+
+#sp .im .f {
+  width: 100%;
+}
+
+#sp .im .h {
+  width: calc(50% - 6px);
+}
+
+#sp .im img, #sp .im video {
+  width: 100%;
+  height: auto;
+}
+
+#sp .lb {
+  position: absolute;
+  inset: 0;
+  z-index: 2000;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: zoom-out;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .25s ease,visibility 0s .25s;
+}
+
+#sp .lb.open {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .25s ease;
+}
+
+#sp .lb:focus {
+  outline: none;
+}
+
+#sp .lb img, #sp .lb video {
+  width: 94vw;
+  height: calc(100vh - 32px);
+  object-fit: contain;
+}
+
+#sp .cdot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1001;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .15s;
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  border-radius: 50%;
+  background: rgba(95,135,173,.82);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  line-height: 1;
+  color: #fff;
+  transition: opacity .15s,background .2s;
+}
+
+#sp .cdot.bk {
+  background: rgba(105,145,115,.82);
+}
+
+#ap .stage {
+  overflow-y: auto;
+}
+
+#ap .in {
+  display: grid;
+  grid-template-columns: minmax(260px,38%) 1fr;
+  gap: 4vw;
+  padding: 32px 24px 10vh;
+  align-items: start;
+}
+
+#ap .tx {
+  position: sticky;
+  top: 32px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+#ap .role {
+  opacity: .6;
+  margin: 0 0 1.6em;
+}
+
+#ap .tx p {
+  max-width: 46ch;
+  margin: 0 0 1em;
+}
+
+#ap .im img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+#ap .ct {
+  display: flex;
+  gap: 20px;
+}
+
+#ap .sw {
+  position: absolute;
+  left: 24px;
+  bottom: calc(var(--b) + 16px);
+  z-index: 5;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+
+#ap .sw button {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  padding: 0;
+  cursor: pointer;
+}
+
+#ap .sw button.sel {
+  outline: 2px solid var(--fg);
+  outline-offset: 2px;
+}
+
+@media (max-width:700px) {
+  .lp .top, .lp .bot {
+    padding: 0 16px;
+  }
+  #ap .sw {
+    left: 16px;
+    gap: 8px;
+  }
+  #ap .sw button {
+    width: 20px;
+    height: 20px;
+  }
+  #sp .half.l {
+    inset: 0 0 50% 0;
+    transform: translateY(-6%);
+  }
+  #sp .half.r {
+    inset: 50% 0 0 0;
+    transform: translateY(6%);
+  }
+  #sp .half.c {
+    inset: 0 5%;
+  }
+  #sp .over img, #sp .over video {
+    max-width: 90vw;
+    max-height: 60vh;
+  }
+  #sp .ttl {
+    display: none;
+  }
+  #sp .over.rt {
+    justify-content: center;
+    padding-right: 0;
+  }
+  #sp .over.rt img, #sp .over.rt video {
+    transform: none;
+  }
+  #sp .pn.free {
+    left: 7vw!important;
+    right: auto!important;
+    top: 10vh!important;
+  }
+  #sp .free img, #sp .free video {
+    width: 86vw!important;
+    height: auto!important;
+    max-height: 70vh;
+    object-fit: contain;
+  }
+  #sp .in, #ap .in {
+    grid-template-columns: 1fr;
+  }
+  #sp .tx, #ap .tx {
+    position: static;
+  }
+  #ap .ct {
+    gap: 14px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  #sp .pn, #sp .pj, #sp .lb, #sp .env, .intro {
+    transition: none;
+  }
+  .intro path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .intro .ib {
+    animation: none;
+  }
+}
+
+/* ------------------------------------------------------------
+   Carried over from the old Cargo "CSS/HTML" box.
+   (The .name-tag block that was in there is not included: it sat
+   at z-index 10, underneath the site, so it never showed.)
+   ------------------------------------------------------------ */
+#sp .nm {
+  font-family: "Routed Gothic Wide", system-ui, sans-serif;
+  font-size: clamp(22px, 3vw, 42px);
+}
+
+/* ------------------------------------------------------------
+   FONT: Routed Gothic Wide was being served by Cargo. Off Cargo
+   it falls back to the system sans. To restore it, drop the font
+   files into fonts/ and uncomment this block.
+   ------------------------------------------------------------ */
+/*
+@font-face {
+  font-family: "Routed Gothic Wide";
+  src: url("../fonts/routed-gothic-wide.woff2") format("woff2");
+  font-display: swap;
+}
+*/
