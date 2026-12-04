@@ -19,9 +19,13 @@ jobs:
         run: sudo apt-get update -qq && sudo apt-get install -y -qq libheif-examples
 
       - name: Download media from Cargo
+        id: fetch
         run: bash tools/fetch-media.sh
 
-      - name: Commit the results
+      # Runs even if some files failed, so a couple of dead links
+      # don't throw away the ninety that worked.
+      - name: Commit whatever came down
+        if: always()
         run: |
           rm -f js/content.js.backup
           git config user.name  "github-actions[bot]"
@@ -32,4 +36,13 @@ jobs:
           else
             git commit -m "Download media from Cargo, repoint content.js at local files"
             git push
+            echo "Committed and pushed."
           fi
+
+      - name: Report
+        if: always()
+        run: |
+          left=$(grep -c 'freight\.cargo\.site' js/content.js || true)
+          echo "### Media fetch" >> $GITHUB_STEP_SUMMARY
+          echo "- files in media/: $(ls media 2>/dev/null | wc -l)" >> $GITHUB_STEP_SUMMARY
+          echo "- links still pointing at Cargo: $left" >> $GITHUB_STEP_SUMMARY
