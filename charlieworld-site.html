@@ -1,0 +1,1264 @@
+<script>
+/* ONE FILE FOR BOTH: phones get the scroll-through version, computers and tablets get the click-through collage.
+   The choice is made when the page loads (see "phone or computer?" near the bottom).
+   PROJECTS and WORKS below feed BOTH versions, so edit images, text and backgrounds once.
+   Computer-only options: shift, lift, at, right, maxw, maxh, logo, vis. Phone version uses: rot, zoom, env, envUp, envOp, envSpin, envSize. */
+(function (run) {
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);
+  else run();
+})(function () {
+  var NAME = "Charlie Gomprecht";
+  var LOGO = "https://freight.cargo.site/t/original/i/C3239600413387824539640053320383/header-website.png";       /* paste your handwritten "charlie" image link between the quotes; leave "" to use the typed name */
+  var LOGO_H = 48;     /* logo height in px (top bar is 84px tall, so about 18px of space above and below) */
+  var STACK = 1;       /* how many images stay visible at once: 1 = each click replaces the previous project (raise it, e.g. to 3, to bring back the layered collage) */
+  var TOP = 84;        /* top bar height in px */
+  var TRAIL_COLORS = ["#8fc4ff", "#ff5aaa", "#6e3b6f", "#5a5233", "#d3a395", "#a87468", "#6b4226"];  /* About page drawing colours, shown as swatches at the bottom left (the first one is the starting colour). Add or swap any hex codes: light blue, hot pink, plum, olive, dusty rose, terracotta, brown */
+  var TRAIL_MS = 900;     /* how long the trail takes to disappear */
+  var BOT = 48;        /* bottom bar height in px */
+  var MOBILE_LOGO_H = 40, MOBILE_TOP = 64, MOBILE_BOT = 52;   /* phone version: logo height, top bar and bottom bar heights in px */
+  var INTRO = true;       /* opening screen: your logo in the middle with a hand-drawn line drawing out under it. Set to false to turn it off */
+  var INTRO_MIN = 2200;   /* the shortest the opening screen stays, in milliseconds (it also waits for the first project to load) */
+  var INTRO_MAX = 6000;   /* the longest it ever stays, in milliseconds, even if the first project is slow to load */
+  var INTRO_ONCE = false; /* true = only show it once per visit (coming back from the About page skips it) */
+
+  /* ABOUT PAGE: edit the words, email and links here */
+  var ABOUT_PATH = "/aboutcontact-page";
+  var ABOUT = {
+    role: "Graphic designer",
+    gif: "https://freight.cargo.site/w/1000/q/75/i/O3217127482030247366622559292095/aboutme-nobg.gif",
+    text: ["Hi, I'm Charlie.",
+           "I came to graphic design by way of a lifetime of handmade crafting. Before I thought of myself as an animator, I was interested in looking closely at the pieces of the world around me and the stories attached to them. My background in painting specifically taught me to pay attention to texture, color, composition, and the feeling an image can create. Painting also taught me to be curious. I think that curiosity is still at the center of my work.",
+           "As a designer, I am drawn to things that are tactile, imperfect, nostalgic, and a little strange: old photographs, vintage clothing, found objects, handmade marks, imperfections, printed ephemera, natural forms, and things that show evidence of being used and lived in. I often find myself looking backward in order to make sense of the present. This interest in history and memory has become paramount to my design approach.",
+           "I bring a background in fine art, education, and handmade crafts into my design practice. I think this makes me particularly interested in design as an experience rather than simply an image. I am zooming in on the intersection between my computer and what can be made by hand. In a world that is only continuing to rely on mechanical and robotic design, I want my work to be honest and human, with all of the imperfections that would imply."],
+    email: "charliegomp@gmail.com",
+    links: [{ text: "Instagram", href: "https://www.instagram.com/charliegomp/" },
+            { text: "LinkedIn", href: "https://www.linkedin.com/in/charlie-gomprecht-625690195/" }]
+  };
+
+  var PROJECTS = {
+    mystic: {
+      title: "The Feminine Mystic", meta: "Parsons, 2025",
+      text: ["I approached this project by interrogating how society, particularly under patriarchal systems, has historically perceived women who engage in forms of magic and non-religious spiritual practices. Women associated with mysticism have often been silenced, marginalized, and even punished for practicing beliefs outside of dominant religious structures. They have frequently been labeled as “evil” or “monstrous,” reinforcing harmful stereotypes that persist in cultural narratives. I wanted to reclaim mysticism by celebrating magic. I created a deck of cards, inspired by tarot, to engage with the curated pieces in the collection. Because this was a school project, I chose the Met Cloisters as the ultimate location for showcasing these items."],
+      images: [{ src: "https://freight.cargo.site/t/original/i/F3221160078819810839144857815743/taor-2.gif", size: "f" },
+               { src: "https://freight.cargo.site/w/1500/q/75/i/O3216226900879628933939516099263/tfmlogooutline-01.png", size: "f" },
+               { src: "https://freight.cargo.site/w/800/q/75/i/W3216226190975130001301131709119/Dusty-Lavender-Moon-Phase-Witch-Hat.png", size: "h" },
+               { src: "https://freight.cargo.site/w/800/q/75/i/S2877938633942123161788061534911/verticalbillboard.png", size: "h" },
+               { src: "https://freight.cargo.site/t/original/i/Z3221173564902361734871272344255/The-feminine-mystic-box-design.png", size: "f" },
+               { src: "https://freight.cargo.site/w/1342/q/75/i/I3216258560307059622768282127039/Screenshot-2026-11-05-at-6.35.16PM.png", size: "f" },
+               { src: "https://freight.cargo.site/w/900/q/75/i/K2877938475890419938244623289023/46coverimage.png", size: "h" },
+               { src: "https://freight.cargo.site/w/900/q/75/i/G2877938476074887378981718805183/46tableofcontents.png", size: "h" }]
+    },
+    editorial: {
+      title: "Editorial Design", meta: "",
+      text: ["In this project, I used a provided article to create a spread. I was able to use playful editorial design with dynamic typography to create an exciting visual system. I used apples as a consistent symbol to abstractly refer to the contents of the article which is about the difference between style and content"],
+      images: [{ src: "https://freight.cargo.site/t/original/i/Y3221163372393731479616751094463/Screenshot-2025-12-17-at-2.02.59PM.png", size: "f" },
+               { src: "https://freight.cargo.site/w/2000/q/75/i/V2701293890590476201742433733311/Screenshot-2025-12-17-at-2.03.17PM.png", size: "f" },
+               { src: "https://freight.cargo.site/w/2000/q/75/i/U2701293890608922945816143284927/Screenshot-2025-12-17-at-2.03.30PM.png", size: "f" }]
+    },
+    newport: {
+      title: "Newport Folk", meta: "",
+      text: ["In this project, I rebranded the historic Newport Folk Festival. I wanted to give it a vibrant new identity to support the myriad ways the festival brings people and community together around different genres of music."],
+      images: [{ src: "https://freight.cargo.site/t/original/i/Q3221165336123425102293358824127/newportgifwhite.gif", size: "f" },
+               { src: "https://freight.cargo.site/t/original/i/I3221165336104978358219649272511/mockup_2.png", size: "f" },
+               { src: "https://freight.cargo.site/w/900/q/75/i/Z2701799701604249402807413066431/Screenshot-2025-12-17-at-9.39.20PM.png", size: "h" },
+               { src: "https://freight.cargo.site/w/900/q/75/i/Y3206153878949629052709679614655/Screenshot-2026-10-30-at-11.25.45AM.png", size: "h" },
+               { src: "https://freight.cargo.site/w/900/q/75/i/T2701799701659589635028541721279/Screenshot-2025-12-17-at-9.39.51PM.png", size: "h" },
+               { src: "https://freight.cargo.site/w/900/q/75/i/S3206156290215780647653719100095/Screenshot-2026-10-30-at-11.27.55AM.png", size: "h" },
+               { src: "https://freight.cargo.site/w/1786/q/75/i/O3206154554782991681206522170047/Screenshot-2026-10-30-at-11.26.18AM.png", size: "f" }]
+    },
+    everytown: {
+      title: "Everytown for Gun Safety", meta: "",
+      text: ["Designs I made during my time at Everytown for Gun Safety, a nonprofit organization that is fighting domestic gun violence legislation in America."],
+      images: [{ src: "https://freight.cargo.site/t/original/i/U3221184847668906978581422754495/Students-AWB_Artboard-1-copy-36.png", size: "f" },
+               { src: "https://freight.cargo.site/t/original/i/U3239700880425028762108596538047/Blog-Image-ATF34-062426.png", size: "f" },
+               { src: "https://freight.cargo.site/t/original/i/H3239700880406582018034886986431/tiltedmap-15.png", size: "f" },
+               { src: "https://freight.cargo.site/t/original/i/O3239696960122978217354687105727/Survivors-Value-Statement-1-01.png", size: "h" },
+               { src: "https://freight.cargo.site/t/original/i/J3239696960067637985133558450879/A-Gun-Leaves-No-Room090826-03.png", size: "h" },
+               { src: "https://freight.cargo.site/t/original/i/H3239693618735096937827636038335/FOF-Myth-Facts_111726-03.png", size: "h" },
+               { src: "https://freight.cargo.site/t/original/i/X3239695191707410847114811886271/MDA-Thankyou-for-voting.png", size: "h" },
+               { src: "https://freight.cargo.site/t/original/i/Z3239695191725857591188521437887/Women-US-28x.png", size: "h" },
+               { src: "https://freight.cargo.site/t/original/i/T3239694189680272763211968105151/Demand-A-Seat-Postcard-110326-01.png", size: "h" },
+               { src: "https://freight.cargo.site/t/original/i/G3239695831163794162256418654911/SDA_Protect-Kids_063026-02.png", size: "h" },
+               { src: "https://freight.cargo.site/t/original/i/W3239696960086084729207268002495/AFZ-If-Your-Vote-Didnt-Matter091526-03.png", size: "h" }]
+    },
+    linger: {
+      title: "“Linger” silkscreen print", meta: "",
+      text: ["“Linger” is a silkscreen 9 edition print. In this project, I thought about the idea of visiting people in your subconscious and dreams, which is where the quote “You were in my dream last night” comes from.", "The image is one of my late aunt and my two cousins that I warped on the top and bottom to frame the central image. I wanted this composition to feel dreamlike and ethereal to represent both the quote and subject matter."],
+      images: [{ src: "https://freight.cargo.site/t/original/i/W3221210449517625254520210016959/pink-vsn.png", size: "f" },
+               { src: "https://freight.cargo.site/w/800/q/85/i/R3194034480673680959147361127103/IMG_8274.HEIC", size: "f" }]
+    },
+    calendar: {
+      title: "2026 Calendar", meta: "2026",
+      text: ["I designed an analog calendar for 2026 inspired by my trip to Ireland. All imagery is my own. (Sold out 50 copies!)"],
+      images: [{ src: "https://freight.cargo.site/t/original/i/K3221168239936090209356136008383/webcalgif.gif", size: "f" },
+               { src: "https://freight.cargo.site/w/1500/q/75/i/S2718479701367155048559860468415/Screenshot-2025-12-28-at-8.46.00AM.png", size: "f" },
+               { src: "https://freight.cargo.site/w/600/q/85/i/C3156634614846957454566665702079/IMG_4246.HEIC", size: "h" },
+               { src: "https://freight.cargo.site/w/600/q/85/i/W3156634614717830246050698840767/IMG_7767.HEIC", size: "h" }]
+    },
+    goodco: {
+      title: "Good Company", meta: "2026",
+      text: ["Branding and poster design for @goodcompany_maine, a bi-annual pop-up event in Portland, ME that celebrates small businesses."],
+      images: [{ src: "https://freight.cargo.site/t/original/i/H3221223824089608224672385026751/11-poster-11.png", size: "f" },
+               { src: "https://freight.cargo.site/t/original/i/L3221189026871010597848889117375/GC2-nobackground.png", size: "f" },
+               { src: "https://freight.cargo.site/w/600/q/85/i/O3206122207642495180411962346175/IMG_7783.HEIC", size: "h" },
+               { src: "https://freight.cargo.site/w/600/q/85/i/X3206122207624048436338252794559/IMG_7781.HEIC", size: "h" }]
+    },
+    animations: {
+      title: "Animations", meta: "",
+      text: ["Explorations in AfterEffects"],
+      images: [{ src: "https://freight.cargo.site/t/original/i/F3239638910709688703346541021887/dance2.mp4", size: "f" },
+               { src: "https://freight.cargo.site/w/700/q/75/i/J3026056495532321231823155186367/-.jpg", size: "h" },
+               { src: "https://freight.cargo.site/w/600/q/75/i/C2847483296221942134058430974655/bdayinvite_3.jpg", size: "h" },
+               { src: "https://freight.cargo.site/t/original/i/M3260166876217244965394805377727/wide-fern.mp4", size: "f" }]
+    },
+    stax: {
+      title: "STAX: record label reimagining", meta: "",
+      text: ["I reimagined a record label from the 70’s, STAX. I created a dynamic logo ident as well as motion posters, Youtube landing page, OOH mockups, an updated logo, and more."],
+      images: [{ src: "https://freight.cargo.site/t/original/i/O3221177912043623401190496619199/4-19version.mp4", size: "f" },
+               { src: "https://freight.cargo.site/w/1500/q/75/i/X2924288146159755120474321275583/isaachayesrecord-edited.png", size: "f" },
+               { src: "https://freight.cargo.site/t/original/i/O3239681377309708927505797696191/otis-gif.gif", size: "h" },
+               { src: "https://freight.cargo.site/t/original/i/E3239681377328155671579507247807/samanddave-gif.gif", size: "h" }
+               /* Still to add once uploaded to Cargo: billboard-dark-gif, billboard-gif, isaachayes-gif, landingpagesmaller */
+              ]
+    },
+    covers: {
+      title: "Illustrated book covers", meta: "",
+      text: ["Book covers I designed in my Contemporary Book Cover design class at Parsons 2026"],
+      images: [{ src: "https://freight.cargo.site/t/original/i/N3221160078801364095071148264127/Heart-the-Lover-Book-Jacket-Mockup.png", size: "h" },
+               { src: "https://freight.cargo.site/w/1536/q/75/i/L3206101646569509230418959223487/Vintage-Secret-Garden-Book-Jacket.png", size: "h" }]
+    },
+    tempo: {
+      title: "Tempo/Type", meta: "",
+      text: [],
+      images: [{ src: "https://freight.cargo.site/w/484/q/75/i/W2811145099011286071906224523967/clipone-copy.gif", size: "f" }]
+    },
+    patina: {
+      title: "An Ode to Patina", meta: "",
+      text: ["This project explore data visualization by investigating how clothes age over time. In this editorial spread, I created moments to engage with data while also making space to see the beauty in how garments age over time."],
+      images: [{ src: "https://freight.cargo.site/t/original/i/U3250693874446316198396491680447/spread-4.png", size: "f" },
+               { src: "https://freight.cargo.site/t/original/i/R3250693874427869454322782128831/spread-3.png", size: "f" },
+               { src: "https://freight.cargo.site/t/original/i/W3250693874409422710249072577215/spread-2.png", size: "f" },
+               { src: "https://freight.cargo.site/t/original/i/U3221170738861169642567964773055/title.png", size: "f" }]
+    },
+    motion: {
+      title: "5 Motion Poster series", meta: "March 2026",
+      text: ["This project explores the contrast between dreams and reality and the often blurry line that exists at their intersection. Here I use warping typography, blinking effects, and choppy stop motion to reiterate the unfinished, unsettling nature of dreams. I use these effects in tandem with a sturdy sans serif typeface that represents the static nature of reality. The background imagery is meant to seem familiar but just out of reach, coming in and out of focus, representing the complexity of consciousness."],
+      images: [{ src: "https://freight.cargo.site/t/original/i/I3239613094325336850165668465343/3-275posters.mp4", size: "f" }]
+    },
+    pomodoro: {
+      title: "Restaurant Branding", meta: "November 2025",
+      text: ["Pomodoro is a brand identity developed for a fictional Italian restaurant, rooted in warmth, simplicity, and a love of shared meals. The project explores how a cohesive visual system can communicate atmosphere and personality before a customer ever walks through the door. Throughout the process, I designed a complete suite of brand materials—including the logo, menu, magazine advertisement, business card, and app icon—ensuring consistency across both print and digital touchpoints. The identity balances classic Italian references with a contemporary sensibility, aiming to feel inviting, familiar, and thoughtfully crafted. To highlight the evolution of the final mark, I’ve included my preliminary logo studies, documenting the iterative design process and showing how early sketches and concepts informed the finished identity."],
+      images: [{ src: "https://freight.cargo.site/w/900/q/75/i/E3217216940659330953663113284287/pomodoro-bigger.png", size: "f" },
+               { src: "https://freight.cargo.site/w/900/q/75/i/F2701820777950137563729321478847/Screenshot-2025-12-17-at-9.50.36PM.png", size: "f" },
+               { src: "https://freight.cargo.site/w/900/q/75/i/O2701820778060818028171578788543/Screenshot-2025-12-17-at-9.51.09PM.png", size: "f" },
+               { src: "https://freight.cargo.site/w/900/q/75/i/A2701820778116158260392707443391/Screenshot-2025-12-17-at-9.51.51PM.png", size: "f" }]
+    },
+    twinflame: {
+      title: "Twin Flame Closet", meta: "",
+      text: ["Twin Flame is the vintage clothing pop-up brand I started alongside my best college friends in 2022. I have taken on the role of Creative Director as well as an occasional curator."],      /* add a short description here, like: ["Your description goes here."] */
+      links: [{ text: "Instagram", href: "https://www.instagram.com/twinflamecloset/" },
+              { text: "TikTok", href: "https://www.tiktok.com/@twinflame_closet" }],
+      images: [{ src: "https://freight.cargo.site/t/original/i/J3250678727326695185493501889215/NYC-poster.png", size: "h" },
+               { src: "https://freight.cargo.site/t/original/i/V3250705883756323529231042038463/TF-more-black.png", size: "h" },
+               { src: "https://freight.cargo.site/t/original/i/L3250679402901803396958410721983/Tf-poster-Oct17.png", size: "h" },
+               { src: "https://freight.cargo.site/t/original/i/S3250678727308248441419792337599/december-last.png", size: "h" }]
+    },
+    calendar27: {
+      title: "2027 Calendar", meta: "",
+      text: ["2027 Calendar designed using hand painted elements in tandem with Adobe. Inspired by finding slowness and stillness throughout the busy moments of the year."],      /* add a short description here, like: ["Your description goes here."] */
+      images: [{ src: "https://freight.cargo.site/t/original/i/I3250729899996708205391610596031/bigger-vsn.gif", size: "f" },
+               { src: "https://freight.cargo.site/t/original/i/V3260867430319861057439415093951/january.png", size: "h" },
+               { src: "https://freight.cargo.site/t/original/i/H3260867430375201289660543748799/november.png", size: "h" },
+               { src: "https://freight.cargo.site/t/original/i/N3260867430356754545586834197183/march.png", size: "h" },
+               { src: "https://freight.cargo.site/t/original/i/F3260867430301414313365705542335/august.png", size: "h" },
+               { src: "https://freight.cargo.site/t/original/i/K3260867430338307801513124645567/july.png", size: "h" }
+               /* add more images here: a comma after the line above, then { src: "https://freight.cargo.site/...", size: "f" } (f = full width, h = half width) */
+              ]
+    },
+    soundsgood: {
+      title: "Sounds Good", meta: "",
+      text: [],      /* add a short description here, like: ["Your description goes here."] */
+      images: [{ src: "https://freight.cargo.site/t/original/i/Q3258796712130048523899068959423/gocard-nobg.png", size: "f" },
+               { src: "https://freight.cargo.site/t/original/i/K3260872462130475763562357148351/SG-mockup.png", size: "f" }
+               /* add more images here: a comma after the line above, then { src: "https://freight.cargo.site/...", size: "f" } (f = full width, h = half width) */
+              ]
+    },
+    woven: {
+      title: "WOVEN: app design", meta: "",
+      text: [],      /* add a short description here, like: ["Your description goes here."] */
+      images: [{ src: "https://freight.cargo.site/w/800/q/75/i/Y2701538097055579498619410533055/yourelive.png", size: "h" },
+               { src: "https://freight.cargo.site/w/700/q/75/i/P2701542288561661415051147823807/wovenlogo.png", size: "h" },
+               { src: "https://freight.cargo.site/w/700/q/75/i/E2701537545793079599883170040511/homepage.png", size: "h" },
+               { src: "https://freight.cargo.site/w/700/q/75/i/T2701536997961674098856906148543/babaasweater.png", size: "h" },
+               { src: "https://freight.cargo.site/w/1886/q/75/i/N2701528305302464244704898140863/Screenshot-2025-12-17-at-5.31.08PM.png", size: "f" },
+               { src: "https://freight.cargo.site/w/700/q/75/i/W2701537855200317948213479295679/profile.png", size: "h" }]
+    }
+  };
+
+  /* at: places an image freely, so it can sit above the top bar and overlap the logo.
+       left or right: distance from that edge, top: distance from the top of the window (use % or px)
+       width or height: use vw / vh units, give one and the other follows the image shape
+       rot: tilt in degrees (negative = counter-clockwise)
+       fit: "contain" shows the whole image uncropped, "cover" fills and crops
+       pos: which part of the image stays put when fit leaves spare room, e.g. "50% 0" keeps the top edge in place
+       bg: true puts a white panel behind the image
+     fit (on a full image): "contain" shows the whole image uncropped, "cover" fills and crops
+     shift: moves an image sideways in px (positive = right, negative = left)
+     zoom: scales the image (1.1 = 10% bigger)
+     rot (outside of "at"): tilts a normal image, in degrees
+     clear: true removes the white panel behind the image so it sits over the layer underneath
+     crop: (overlay images) trims this many px off every side
+     right: (overlay images) puts the visible image this many px from the right edge of the screen
+     env: a background "environment" image that fades in behind this project (paste its link). Projects without env just get the plain site color
+     envSpin: seconds for one full slow turn of the background (e.g. 150); leave it out for a still background
+     envSize: with envSpin, the size of the whole spinning image, so it is not zoomed past the window. Smaller numbers zoom out (e.g. "min(100vw, (100vh - 132px) * 0.7)" is smaller than the 1.1 used on project 1; the phone version sizes it automatically)
+     envUp: true makes the background also cover the top bar and logo (it never covers the bottom bar)
+     envOp: how visible the background is, 0 to 1 (default 0.5 = 50%)
+     center: true puts a normal (half-size) image in the middle of the screen instead of the left or right half
+     vis: true lets a normal (non-"at") image extend above the top bar instead of being cut off at it
+     lift: moves an image up by this many px (use with vis: true to overlap the top bar and logo)
+     logo: true keeps your logo showing on top of this image while it is on screen (an image that comes after it still covers the logo)
+     An image with an empty src is skipped, so project 15 stays hidden until you paste its link */
+  var WORKS = [
+    { src: "https://freight.cargo.site/t/original/i/F3221160078819810839144857815743/taor-2.gif", alt: "The Feminine Mystic", project: "mystic", center: true, clear: true, env: "https://freight.cargo.site/t/original/i/Q3261081009194610172505105058495/TFM-bg-color.png" },
+    { src: "https://freight.cargo.site/t/original/i/Y3221163372393731479616751094463/Screenshot-2025-12-17-at-2.02.59PM.png", alt: "Editorial Design", project: "editorial", at: { right: "3%", top: "11%", width: "60vw", height: "78vh", fit: "contain", rot: -2 } },
+    { src: "https://freight.cargo.site/t/original/i/I3221165336104978358219649272511/mockup_2.png", alt: "Newport Folk", mode: "full", project: "newport" },
+    { src: "https://freight.cargo.site/t/original/i/U3221184847668906978581422754495/Students-AWB_Artboard-1-copy-36.png", alt: "Everytown for Gun Safety", project: "everytown", envUp: true, env: "https://freight.cargo.site/t/original/i/U3239700880425028762108596538047/Blog-Image-ATF34-062426.png", at: { left: "16vw", top: "4%", width: "68vw", height: "86vh", fit: "contain" } },
+    { src: "https://freight.cargo.site/t/original/i/E3260829461460321117364162087615/you-were-in-my-dream.png", alt: "Linger silkscreen print", mode: "overlay", project: "linger", vis: true, rot: -3, lift: 30, envUp: true, env: "https://freight.cargo.site/t/original/i/F3260775886397040401976308222655/garden.png", zoom: 1.1, right: 250, maxw: "calc(100vw - 330px)", maxh: "calc(100vh - 220px)" },
+    { src: "https://freight.cargo.site/t/original/i/V3260867430319861057439415093951/january.png", alt: "2027 Calendar", project: "calendar27", lift: 40, envUp: true, env: "https://freight.cargo.site/t/original/i/K3260879773479042634269430598335/IMG_6842.mp4", zoom: 1.12, at: { left: "25vw", top: "84px", width: "50vw", height: "calc(100vh - 132px)", fit: "contain" } },
+    { src: "https://freight.cargo.site/t/original/i/H3221223824089608224672385026751/11-poster-11.png", alt: "Good Company", project: "goodco", clear: true, envUp: true, center: true, env: "https://freight.cargo.site/t/original/i/P3259107989554651279103795612351/IMG_7778-2-1.mp4", at: { right: "calc(7% + 50px)", top: "calc(3% + 10px)", height: "84vh", rot: 2 } },
+    { src: "https://freight.cargo.site/t/original/i/F3239638910709688703346541021887/dance2.mp4", alt: "Animations", project: "animations", envUp: true, zoom: 1.1016, env: "https://freight.cargo.site/t/original/i/E3260782350173057317950613572287/Screenshot-2026-12-03-at-4.59.png", at: { left: "25vw", top: "46px", width: "50vw", height: "calc(100vh - 132px)", fit: "contain", pos: "50% 0" } },
+    { src: "https://freight.cargo.site/t/original/i/O3221177912043623401190496619199/4-19version.mp4", alt: "STAX", mode: "full", project: "stax", envUp: true, zoom: 0.9, env: "https://freight.cargo.site/t/original/i/X3259113662481856267002204080831/snap-pattern.png", at: { left: "0", top: "36px", width: "100vw", height: "calc(100vh - 36px)", fit: "contain", pos: "50% 0" } },
+    { src: "https://freight.cargo.site/t/original/i/N3221160078801364095071148264127/Heart-the-Lover-Book-Jacket-Mockup.png", alt: "Illustrated book covers", project: "covers", envUp: true, env: "https://freight.cargo.site/t/original/i/B3260786704250294755984629254847/IMG_2715.mp4", center: true, rot: 1.5, zoom: 1.2305, clear: true },
+    { src: "https://freight.cargo.site/t/original/i/K3221168239936090209356136008383/webcalgif.gif", alt: "2026 Calendar", project: "calendar", envUp: true, center: true, zoom: 1.1, env: "https://freight.cargo.site/t/original/i/Z3259096411197478998271790107327/Screenshot-2026-12-02-at-3.39.11PM.png", at: { left: "calc(12% - 100px)", top: "5%", height: "88.6vh", rot: -3 } },
+    { src: "https://freight.cargo.site/t/original/i/R3250693874427869454322782128831/spread-3.png", alt: "An Ode to Patina", project: "patina", center: true, rot: -8, zoom: 1.2, vis: true, lift: 20 },
+    { src: "https://freight.cargo.site/t/original/i/I3239613094325336850165668465343/3-275posters.mp4", alt: "5 Motion Poster series", project: "motion", logo: true, at: { left: "2vw", top: "16px", width: "96vw", height: "calc(100vh - 80px)", fit: "contain", bg: true, rot: -2 } },
+    { src: "https://freight.cargo.site/w/900/q/75/i/E3217216940659330953663113284287/pomodoro-bigger.png", alt: "Restaurant Branding", project: "pomodoro", envUp: true, env: "https://freight.cargo.site/t/original/i/T3260877217756438198105892407999/pattern2.png", at: { right: "4%", top: "6%", width: "66vw" } },
+    { src: "https://freight.cargo.site/t/original/i/J3250678727326695185493501889215/NYC-poster.png", alt: "Twin Flame Closet", project: "twinflame", clear: true, rot: 8, zoom: 1.15, vis: true, lift: 40, shift: -100, envUp: true, envOp: 0.6, env: "https://freight.cargo.site/t/original/i/Y3260974131987627312262213487295/pinkbg.png" },
+    { src: "https://freight.cargo.site/w/800/q/75/i/Y2701538097055579498619410533055/yourelive.png", alt: "WOVEN: app design", project: "woven", clear: true, zoom: 1.1, vis: true },
+    { src: "https://freight.cargo.site/w/484/q/75/i/W2811145099011286071906224523967/clipone-copy.gif", alt: "Tempo/Type", project: "tempo", clear: true, center: true, zoom: 1.12 },
+    { src: "https://freight.cargo.site/t/original/i/Q3258796712130048523899068959423/gocard-nobg.png", alt: "Sounds Good", project: "soundsgood", clear: true, center: true, zoom: 1.3 }
+    /* Not assigned to any project yet. To bring one back, add a comma after the line above and paste its line in here:
+    { src: "https://freight.cargo.site/t/original/i/P3221163372670432640722394368703/Screenshot-2025-12-17-at-9.32.27PM.png", alt: "Screenshot" },
+    { src: "https://freight.cargo.site/t/original/i/Z3221163372283051015174493784767/homepage.png", alt: "Homepage" },
+    { src: "https://freight.cargo.site/t/original/i/L3221160078856704327292276918975/Screenshot-2026-10-01-at-3.21.59PM.png", alt: "Screenshot" }
+    */
+  ];
+  WORKS = WORKS.filter(function (w) { return w.src; });
+  var LINK = { text: "About / Contact", href: ABOUT_PATH };
+  var BG = "#FFFEF7", FG = "#6b4226", LINE = "rgba(107,66,38,.22)";  /* BG = warm off-white background (change this one color to adjust the whole site); FG = warm brown for all type */
+  var FIT = "contain";
+  var PAD = "0";
+  var OVERLAY_MAX = "78vw 72vh";
+  var ONLY_ON = "/";
+
+
+  /* ---------- phone or computer? ---------- */
+  var PHONE_MAX = 700;   /* screens this many px wide or narrower get the phone version */
+  function isPhone() {
+    return innerWidth <= PHONE_MAX ||
+      (matchMedia("(hover:none) and (pointer:coarse)").matches && Math.min(innerWidth, innerHeight) <= 500);   /* a phone turned sideways */
+  }
+  var PHONE = isPhone();
+  /* if the window crosses the line (a phone is rotated, a computer window is shrunk), reload into the right version */
+  (function () {
+    var rt;
+    addEventListener("resize", function () {
+      clearTimeout(rt);
+      rt = setTimeout(function () { if (isPhone() !== PHONE) location.reload(); }, 400);
+    });
+  })();
+
+  /* ---------- project menu (shared by both versions) ---------- */
+  function rgbaOf(hex, a) {
+    hex = hex.replace("#", "");
+    if (hex.length === 3) hex = hex.replace(/(.)/g, "$1$1");
+    var v = parseInt(hex, 16);
+    return "rgba(" + ((v >> 16) & 255) + "," + ((v >> 8) & 255) + "," + (v & 255) + "," + a + ")";
+  }
+  var MENU_CSS = [
+    ".lp .mn{position:absolute;left:24px;top:calc(var(--t)/2 - 14px);z-index:1002;height:28px;display:flex;align-items:center;gap:7px;padding:0 12px;box-sizing:border-box;border-radius:999px;border:1px solid " + LINE + ";background:" + rgbaOf(BG, 0.92) + ";color:inherit;font:12px/1 system-ui,sans-serif;letter-spacing:.04em;cursor:pointer}",
+    ".lp .mn:hover{background:rgba(255,90,170,.25)}",
+    ".lp .mn i{display:block;width:5px;height:5px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-1px);transition:transform .2s}",
+    ".lp .mn[aria-expanded=true] i{transform:rotate(225deg) translateY(-1px)}",
+    ".lp .mp{position:absolute;left:24px;top:var(--t);z-index:1003;min-width:210px;max-width:min(80vw,340px);max-height:calc(100% - var(--t) - var(--b) - 16px);overflow-y:auto;padding:6px 0;background:" + rgbaOf(BG, 0.97) + ";border:1px solid " + LINE + ";border-radius:10px;box-shadow:0 8px 28px rgba(107,66,38,.12);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s ease,transform .2s ease,visibility 0s .2s}",
+    ".lp .mp.open{opacity:1;visibility:visible;transform:none;transition:opacity .2s ease,transform .2s ease}",
+    ".lp .mp a{display:block;padding:9px 16px;border:0;font-size:13px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+    ".lp .mp a::after{content:none}",
+    ".lp .mp a:hover{background:rgba(255,90,170,.18)}",
+    "@media(max-width:700px){.lp .mn,.lp .mp{left:16px}}",
+    "@media(prefers-reduced-motion:reduce){.lp .mp{transition:none}.lp .mn i{transition:none}}"
+  ].join("");
+  /* a small "Menu" button that drops down the names of all the projects; each one opens that project's page.
+     hrefFor(id) gives the link (used when you are on the About page); onPick(index, id) opens it in place on the home page. */
+  function makeMenu(host, hrefFor, onPick) {
+    var isOpen = false;
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "mn";
+    btn.setAttribute("aria-haspopup", "true"); btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-label", "Project menu");
+    btn.appendChild(document.createTextNode("Menu")); btn.appendChild(document.createElement("i"));
+    var panel = document.createElement("nav"); panel.className = "mp"; panel.setAttribute("aria-label", "Projects");
+    var seen = {};
+    function setOpen(v) { isOpen = v; panel.classList.toggle("open", v); btn.setAttribute("aria-expanded", v ? "true" : "false"); }
+    WORKS.forEach(function (w, i) {
+      var pr = PROJECTS[w.project];
+      if (!pr || seen[w.project]) return; seen[w.project] = 1;
+      var a = document.createElement("a"); a.href = hrefFor(w.project); a.textContent = pr.title;
+      a.addEventListener("click", function (e) { if (onPick) { e.preventDefault(); setOpen(false); onPick(i, w.project); } });
+      panel.appendChild(a);
+    });
+    btn.addEventListener("click", function () { setOpen(!isOpen); });
+    /* a click anywhere else only closes the menu (it doesn't also move the projects on) */
+    window.addEventListener("click", function (e) {
+      if (isOpen && !panel.contains(e.target) && !btn.contains(e.target)) { e.stopPropagation(); e.preventDefault(); setOpen(false); }
+    }, true);
+    window.addEventListener("keydown", function (e) {
+      if (!isOpen) return;
+      if (e.key === "Escape") { e.stopImmediatePropagation(); setOpen(false); btn.focus(); }
+      else if (e.key === "ArrowLeft" || e.key === "ArrowRight") setOpen(false);
+    }, true);
+    host.appendChild(btn); host.appendChild(panel);
+    return { isOpen: function () { return isOpen; }, close: function () { setOpen(false); } };
+  }
+  /* a link like yoursite.com/#linger opens that project's page straight away (and skips the opening screen) */
+  var DEEP_ID = (location.hash || "").slice(1);
+  var DEEP_OK = !!PROJECTS[DEEP_ID];
+
+  /* ====================== COMPUTER VERSION (click through) ====================== */
+  function runDesktop() {
+  var path = location.pathname.replace(/\/+$/, "") || "/";
+  var isAbout = path === ABOUT_PATH;
+  if (!isAbout && ONLY_ON && path !== ONLY_ON) return;
+
+  var om = OVERLAY_MAX.split(" ");
+
+  /* ---------- styles ---------- */
+  var css =
+    ".lp{position:fixed;inset:0;z-index:99999;background:" + BG + ";color:" + FG + ";font:14px/1.2 system-ui,sans-serif;overflow:hidden;--t:" + TOP + "px;--b:" + BOT + "px}" +
+    ".lp .top,.lp .bot{position:absolute;left:0;right:0;z-index:4;display:flex;align-items:center;box-sizing:border-box;padding:0 24px;background:" + BG + "}" +
+    ".lp .top{top:0;height:var(--t);justify-content:center}" +
+    ".lp .bot{z-index:6;bottom:0;height:var(--b);justify-content:space-between;gap:16px;border-top:1px solid " + LINE + "}" +
+    ".lp .nm{font-family:'Routed Gothic Wide',system-ui,sans-serif;font-size:clamp(17px,2vw,26px);line-height:1;letter-spacing:-.01em;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}" +
+    ".lp a,.lp .lnk{color:inherit;text-decoration:none;border-bottom:1px solid currentColor;font:inherit;cursor:pointer;background:none;border-top:0;border-left:0;border-right:0;padding:0}" +
+    ".lp a:hover,.lp .lnk:hover{background:rgba(255,90,170,.25)}" +
+    ".lp a:focus-visible,.lp .lnk:focus-visible,.lp .nm:focus-visible{outline:2px solid currentColor;outline-offset:3px}" +
+    ".lp a.nm:hover{background:none}" +
+    /* opening screen */
+    ".intro{position:fixed;inset:0;z-index:100001;background:" + BG + ";color:" + FG + ";display:flex;align-items:center;justify-content:center;transition:opacity .6s ease}" +
+    ".intro.out{opacity:0;pointer-events:none}" +
+    ".intro .ib{display:flex;flex-direction:column;align-items:center;gap:16px;animation:introfade .6s ease both}" +
+    ".intro .nm{font-family:'Routed Gothic Wide',system-ui,sans-serif;font-size:34px;line-height:1}" +
+    ".intro svg{width:clamp(190px,22vw,270px);height:auto;overflow:visible}" +
+    ".intro path{fill:none;stroke:" + FG + ";stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:introdraw 1.9s cubic-bezier(.55,.1,.3,1) .45s forwards}" +
+    "@keyframes introdraw{to{stroke-dashoffset:0}}@keyframes introfade{from{opacity:0}to{opacity:1}}" +
+    ".lp .stage{position:absolute;top:var(--t);bottom:var(--b);left:0;right:0;overflow:hidden;z-index:1}" +
+    /* home page */
+    "#sp .stage{cursor:pointer;user-select:none}" +
+    "#sp.cx .stage{cursor:none}" +
+    "#sp .field{position:absolute;inset:0;z-index:5;pointer-events:none;transition:opacity .35s ease}" +
+    "#sp.po .field{opacity:0}" +
+    "#sp .top{transition:opacity .35s ease}" +
+    "#sp.hl .top{opacity:0;pointer-events:none}#sp.hl.po .top{opacity:1;pointer-events:auto}" +   /* the logo fades out while a background that covers it is showing */
+    /* a copy of the logo that sits above projects marked logo:true, but below any project that comes after them */
+    "#sp .lgl{position:absolute;left:0;right:0;top:0;height:var(--t);display:flex;align-items:center;justify-content:center;pointer-events:none;mix-blend-mode:multiply;visibility:hidden}" +
+    "#sp .pw.vis{overflow:visible}" +
+    "#sp .pw{position:absolute;left:0;right:0;top:var(--t);bottom:var(--b);overflow:hidden;pointer-events:none}" +
+    "#sp .pw.up{top:0;bottom:0}" +
+    "#sp .free{width:max-content;transform:translateX(var(--tx,0px)) translateY(4%) rotate(var(--r,0deg))}" +
+    "#sp .free img,#sp .free video{width:auto;height:auto;max-width:none}" +
+    "#sp .pn.free.on{transform:translateX(var(--tx,0px)) rotate(var(--r,0deg))!important}" +
+    "#sp .pn{position:absolute;box-sizing:border-box;opacity:0;pointer-events:none;transition:opacity .4s ease,transform .4s ease}" +
+    "#sp .half{background:" + BG + ";padding:" + (FIT === "cover" ? "0" : PAD) + "}" +
+    "#sp .half.clr{background:transparent}" +
+    "#sp .half.l{inset:0 50% 0 0;transform:translateX(-6%)}" +
+    "#sp .half.r{inset:0 0 0 50%;transform:translateX(6%)}" +
+    "#sp .half.c{inset:0 25%;transform:scale(.97)}" +
+    /* background "environment" image behind a project */
+    "#sp .env{position:absolute;left:0;right:0;top:var(--t);bottom:var(--b);overflow:hidden;opacity:0;pointer-events:none;transition:opacity .4s ease}" +
+    "#sp .env.up{top:0}" +
+    /* slowly rotating background: the image is made big enough that no corners show while it turns */
+    "#sp .env.spin img,#sp .env.spin video{position:absolute;left:50%;top:50%;width:var(--es,150vmax);height:var(--es,150vmax);max-width:none;object-fit:var(--ef,cover);transform:translate(-50%,-50%);animation:envspin var(--spin,150s) linear infinite}" +
+    "#sp .env.spin:not(.on) img,#sp .env.spin:not(.on) video{animation-play-state:paused}" +
+    "@keyframes envspin{to{transform:translate(-50%,-50%) rotate(360deg)}}" +
+    "#sp .env.on{opacity:var(--eo,.5)}" +
+    "#sp .env img,#sp .env video{width:100%;height:100%;object-fit:cover}" +
+    "#sp .half img,#sp .half video{width:100%;height:100%;object-fit:" + FIT + "}" +
+    "#sp .full{inset:0}" +
+    "#sp .full img,#sp .full video{width:100%;height:100%;object-fit:cover}" +
+    "#sp .over{inset:0;display:flex;align-items:center;justify-content:center;transform:scale(.97)}" +
+    "#sp .over.rt{justify-content:flex-end;padding-right:var(--pr,0px)}" +
+    "#sp .over.rt img,#sp .over.rt video{transform:translateX(var(--sx,0px))}" +
+    "#sp .over img,#sp .over video{max-width:var(--ow," + om[0] + ");max-height:var(--oh," + om[1] + ");width:auto;height:auto}" +
+    "#sp .pn.on{opacity:1;transform:none!important}" +
+    "#sp img,#sp video{display:block}" +
+    "#sp .mid{flex:1;text-align:center}" +
+    "#sp .ttl{margin-right:12px}" +
+    "#sp.po .mid{opacity:0;pointer-events:none}" +
+    "#sp.po .pn{visibility:hidden;transition:opacity .4s ease,transform .4s ease,visibility 0s .35s}" +
+    "#sp .pj{position:absolute;inset:0;z-index:1000;background:" + BG + ";overflow-y:auto;cursor:default;user-select:text;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s .35s}" +
+    "#sp .pj.open{opacity:1;visibility:visible;transition:opacity .35s ease}" +
+    "#sp .pj .bar{position:sticky;top:0;z-index:2;padding:16px 24px;background:" + BG + "}" +
+    "#sp .in{display:grid;grid-template-columns:minmax(240px,30%) 1fr;gap:4vw;padding:2vh 24px 12vh}" +
+    "#sp .tx{position:sticky;top:64px;align-self:start}" +
+    "#sp h2{font-size:clamp(20px,2.4vw,32px);font-weight:500;margin:0 0 .4em;letter-spacing:-.01em}" +
+    "#sp .meta{opacity:.6;margin:0 0 1.6em}" +
+    "#sp .tx p{max-width:46ch;font-size:15px;line-height:1.5;margin:0 0 1em}" +
+    "#sp .im{display:flex;flex-wrap:wrap;gap:12px;align-content:flex-start}" +
+    "#sp .im figure{margin:0;cursor:zoom-in}" +
+    "#sp .im figure:focus-visible{outline:2px solid currentColor;outline-offset:3px}" +
+    "#sp .pl{display:flex;gap:20px;margin-top:1.4em;font-size:15px}" +
+    "#sp .im .f{width:100%}" +
+    "#sp .im .h{width:calc(50% - 6px)}" +
+    "#sp .im img,#sp .im video{width:100%;height:auto}" +
+    /* enlarged image view (click an image on a project page) */
+    "#sp .lb{position:absolute;inset:0;z-index:2000;background:" + BG + ";display:flex;align-items:center;justify-content:center;cursor:zoom-out;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s .25s}" +
+    "#sp .lb.open{opacity:1;visibility:visible;transition:opacity .25s ease}" +
+    "#sp .lb:focus{outline:none}" +
+    "#sp .lb img,#sp .lb video{width:94vw;height:calc(100vh - 32px);object-fit:contain}" +
+    "#sp .cdot{position:absolute;top:0;left:0;z-index:1001;pointer-events:none;opacity:0;transition:opacity .15s;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(176,212,240,.9);box-shadow:0 0 0 1px rgba(107,66,38,.18);display:flex;align-items:center;justify-content:center;font-size:13px;line-height:1;color:" + FG + ";transition:opacity .15s,background .2s}" +
+    "#sp .cdot.bk{background:rgba(248,196,212,.92)}" +   /* "next" circle = pale blue, "back" circle = pale pink */
+    /* about page */
+    "#ap .stage{overflow-y:auto}" +
+    "#ap .in{display:grid;grid-template-columns:minmax(260px,38%) 1fr;gap:4vw;padding:32px 24px 10vh;align-items:start}" +
+    "#ap .tx{position:sticky;top:32px;font-size:15px;line-height:1.5}" +
+    "#ap .role{opacity:.6;margin:0 0 1.6em}" +
+    "#ap .tx p{max-width:46ch;margin:0 0 1em}" +
+    "#ap .im img{display:block;width:100%;height:auto}" +
+    "#ap .ct{display:flex;gap:20px}" +
+    "#ap .sw{position:absolute;left:24px;bottom:calc(var(--b) + 16px);z-index:5;display:flex;gap:10px;align-items:center;padding:8px 12px;border-radius:999px;background:" + BG + ";border:1px solid " + LINE + "}" +
+    "#ap .sw button{width:22px;height:22px;border-radius:50%;border:1px solid " + LINE + ";padding:0;cursor:pointer}" +
+    "#ap .sw button.sel{outline:2px solid " + FG + ";outline-offset:2px}" +
+    "@media(max-width:700px){.lp .top,.lp .bot{padding:0 16px}#ap .sw{left:16px;gap:8px}#ap .sw button{width:20px;height:20px}" +
+    "#sp .half.l{inset:0 0 50% 0;transform:translateY(-6%)}#sp .half.r{inset:50% 0 0 0;transform:translateY(6%)}#sp .half.c{inset:0 5%}" +
+    "#sp .over img,#sp .over video{max-width:90vw;max-height:60vh}#sp .ttl{display:none}" +
+    "#sp .over.rt{justify-content:center;padding-right:0}#sp .over.rt img,#sp .over.rt video{transform:none}" +
+    "#sp .pn.free{left:7vw!important;right:auto!important;top:10vh!important}#sp .free img,#sp .free video{width:86vw!important;height:auto!important;max-height:70vh;object-fit:contain}" +
+    "#sp .in,#ap .in{grid-template-columns:1fr}#sp .tx,#ap .tx{position:static}" +
+    "#ap .ct{gap:14px;flex-wrap:wrap;justify-content:flex-end}}" +
+    "@media(prefers-reduced-motion:reduce){#sp .pn,#sp .pj,#sp .lb,#sp .env,.intro{transition:none}#sp .env.spin img,#sp .env.spin video{animation:none}.intro path{animation:none;stroke-dashoffset:0}.intro .ib{animation:none}}";
+  var st = document.createElement("style"); st.textContent = css + MENU_CSS;
+  document.head.appendChild(st);
+  /* the page behind the overlay uses the same color too, so nothing different shows at the edges */
+  document.documentElement.style.background = BG; document.body.style.background = BG;
+
+  /* ---------- helpers ---------- */
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text) e.textContent = text;
+    return e;
+  }
+  function media(src, alt) {
+    var m;
+    if (/\.(mp4|webm|mov)(\?|$)/i.test(src)) {
+      m = document.createElement("video"); m.src = src;
+      m.muted = true; m.loop = true; m.autoplay = true; m.playsInline = true;
+      m.setAttribute("aria-label", alt || "");
+    } else { m = new Image(); m.src = src; m.alt = alt || ""; }
+    m.draggable = false; return m;
+  }
+  function topBar(root) {
+    var top = el("div", "top");
+    var nm = el("a", "nm", LOGO ? "" : NAME); nm.href = "/";
+    if (LOGO) {
+      var lg = new Image(); lg.src = LOGO; lg.alt = NAME; lg.draggable = false;
+      lg.style.cssText = "display:block;height:" + LOGO_H + "px;width:auto;mix-blend-mode:multiply";
+      nm.appendChild(lg);
+    }
+    top.appendChild(nm); root.appendChild(top);
+    return nm;
+  }
+
+  /* ---------- about page ---------- */
+  if (isAbout) {
+    var aroot = el("div", "lp"); aroot.id = "ap";
+    topBar(aroot);
+    makeMenu(aroot, function (id) { return "/#" + id; }, null);
+    var astage = el("div", "stage");
+    var ain = el("div", "in");
+    var atx = el("div", "tx");
+    if (ABOUT.role) atx.appendChild(el("p", "role", ABOUT.role));
+    ABOUT.text.forEach(function (t) { atx.appendChild(el("p", "", t)); });
+    var aim = el("div", "im");
+    if (ABOUT.gif) { var ag = new Image(); ag.src = ABOUT.gif; ag.alt = NAME; aim.appendChild(ag); }
+    ain.appendChild(atx); ain.appendChild(aim);
+    astage.appendChild(ain); aroot.appendChild(astage);
+    var abot = el("div", "bot");
+    var ahome = el("a", "", "← Back to work"); ahome.href = "/";
+    var act = el("div", "ct");
+    if (ABOUT.email) { var aem = el("a", "", ABOUT.email); aem.href = "mailto:" + ABOUT.email; act.appendChild(aem); }
+    ABOUT.links.forEach(function (l) {
+      var a = el("a", "", l.text); a.href = l.href; a.target = "_blank"; a.rel = "noopener"; act.appendChild(a);
+    });
+    abot.appendChild(ahome); abot.appendChild(act); aroot.appendChild(abot);
+
+    /* colour swatches: click one, then draw with it */
+    var cur = TRAIL_COLORS[0];
+    var sw = el("div", "sw"); sw.setAttribute("role", "group"); sw.setAttribute("aria-label", "Drawing colour");
+    TRAIL_COLORS.forEach(function (c, k) {
+      var b = el("button", k === 0 ? "sel" : ""); b.type = "button"; b.style.background = c;
+      b.setAttribute("aria-label", "Draw in " + c);
+      b.addEventListener("click", function () {
+        cur = c;
+        [].forEach.call(sw.children, function (x) { x.classList.remove("sel"); });
+        b.classList.add("sel");
+      });
+      sw.appendChild(b);
+    });
+    aroot.appendChild(sw);
+    document.body.appendChild(aroot);
+
+    /* blue drawing trail that fades away (mouse and touch) */
+    if (!matchMedia("(prefers-reduced-motion:reduce)").matches) {
+      var cv = document.createElement("canvas");
+      cv.style.cssText = "position:fixed;inset:0;width:100%;height:100%;z-index:100000;pointer-events:none";
+      document.body.appendChild(cv);
+      var cx = cv.getContext("2d"), pts = [], dpr = window.devicePixelRatio || 1, running = false;
+      var fit = function () {
+        cv.width = innerWidth * dpr; cv.height = innerHeight * dpr;
+        cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      };
+      fit(); addEventListener("resize", fit);
+      var add = function (x, y) {
+        pts.push({ x: x, y: y, t: performance.now(), c: cur });
+        if (!running) { running = true; requestAnimationFrame(draw); }
+      };
+      var draw = function (now) {
+        cx.clearRect(0, 0, innerWidth, innerHeight);
+        pts = pts.filter(function (p) { return now - p.t < TRAIL_MS; });
+        cx.lineCap = "butt"; cx.lineJoin = "round";
+        /* each piece is a curve between the midpoints of neighbouring points, so the line flows smoothly with no dots */
+        for (var i = 1; i < pts.length - 1; i++) {
+          var a = pts[i - 1], b = pts[i], c = pts[i + 1];
+          if (b.t - a.t > 120 || c.t - b.t > 120) continue;   /* gap in movement: lift the pen */
+          var al = Math.max(0, 1 - (now - b.t) / TRAIL_MS);
+          cx.globalAlpha = al * al;
+          cx.strokeStyle = b.c;
+          cx.lineWidth = 2 + 5 * al;
+          cx.beginPath();
+          cx.moveTo((a.x + b.x) / 2, (a.y + b.y) / 2);
+          cx.quadraticCurveTo(b.x, b.y, (b.x + c.x) / 2, (b.y + c.y) / 2);
+          cx.stroke();
+        }
+        if (pts.length) requestAnimationFrame(draw); else running = false;
+      };
+      addEventListener("mousemove", function (e) { add(e.clientX, e.clientY); });
+      addEventListener("touchmove", function (e) {
+        var t = e.touches[0]; if (t) add(t.clientX, t.clientY);
+      }, { passive: true });
+    }
+    return;
+  }
+
+  /* ---------- home page ---------- */
+  var root = el("div", "lp"); root.id = "sp";
+  var nm = topBar(root);
+  var stage = el("div", "stage"); root.appendChild(stage);
+  var menu = makeMenu(root, function (id) { return "/#" + id; }, function (i, id) { goTo(i, id); });
+
+  var field = el("div", "field"); root.appendChild(field);
+  var lgl = el("div", "lgl");
+  if (LOGO) {
+    var lgi = new Image(); lgi.src = LOGO; lgi.alt = ""; lgi.draggable = false;
+    lgi.style.cssText = "display:block;height:" + LOGO_H + "px;width:auto";
+    lgl.appendChild(lgi);
+  } else lgl.appendChild(el("span", "nm", NAME));
+  field.appendChild(lgl);
+  var envs = [];
+  var halfCount = 0;
+  var items = WORKS.map(function (w, i) {
+    var mode = w.mode || "half", cls;
+    if (mode === "full") { cls = "full"; halfCount = 0; }
+    else if (mode === "overlay") cls = "over";
+    else if (w.center) { cls = "half c"; halfCount = 0; }
+    else {
+      var side = w.side ? (w.side === "right" ? 1 : 0) : halfCount % 2;
+      cls = "half " + (side ? "r" : "l");
+      halfCount = side + 1;
+    }
+    if (w.clear) cls += " clr";
+    var a = w.at;
+    if (a) cls = "free";
+    var p = el("div", "pn " + cls);
+    var wrap = el("div", "pw" + (a ? " up" : "") + (w.vis ? " vis" : ""));
+    wrap.style.zIndex = (i + 1) * 2;
+    if (w.env) {
+      var ev = el("div", "env" + (w.envUp ? " up" : "")); ev.style.zIndex = (i + 1) * 2 - 1;
+      ev.style.setProperty("--eo", w.envOp != null ? w.envOp : 0.5);
+      if (w.envSpin) { ev.classList.add("spin"); ev.style.setProperty("--spin", w.envSpin + "s"); }
+      /* envSize: shows the whole spinning image at this size instead of filling the screen */
+      if (w.envSize) { ev.style.setProperty("--es", w.envSize); ev.style.setProperty("--ef", "contain"); }
+      ev.appendChild(media(w.env, "")); field.appendChild(ev); envs[i] = ev;
+    }
+    var m = media(w.src, w.alt);
+    if (a) {
+      ["left", "right", "top"].forEach(function (k) { if (a[k] != null) p.style[k] = a[k]; });
+      if (a.width) m.style.width = a.width;
+      if (a.height) m.style.height = a.height;
+      if (a.fit) m.style.objectFit = a.fit;
+      if (a.pos) m.style.objectPosition = a.pos;
+      if (a.bg) p.style.background = BG;
+      p.style.setProperty("--r", (a.rot || 0) + "deg");
+      /* center: true puts a freely placed image in the middle of the screen */
+      if (w.center) { p.style.left = "50%"; p.style.right = "auto"; p.style.setProperty("--tx", "-50%"); }
+    }
+    var t = "";
+    if (w.shift) t += "translateX(" + w.shift + "px) ";
+    if (w.lift) t += "translateY(" + (-w.lift) + "px) ";
+    if (w.rot && !a) t += "rotate(" + w.rot + "deg) ";
+    if (w.zoom) t += "scale(" + w.zoom + ")";
+    if (t) m.style.transform = t;
+    if (w.crop) m.style.clipPath = "inset(" + w.crop + "px)";
+    if (w.maxw) p.style.setProperty("--ow", w.maxw);
+    if (w.maxh) p.style.setProperty("--oh", w.maxh);
+    if (w.right != null && cls.indexOf("over") === 0) {
+      /* the cropped-off strip counts as part of the box, so pull it in by the crop amount */
+      p.classList.add("rt");
+      var pr = w.right - (w.crop || 0);
+      p.style.setProperty("--pr", Math.max(0, pr) + "px");
+      /* a negative distance pushes the image past the right edge of the screen */
+      if (pr < 0) p.style.setProperty("--sx", (-pr) + "px");
+    }
+    if (!a && w.fit) { m.style.objectFit = w.fit; p.style.background = BG; }
+    p.appendChild(m);
+    wrap.appendChild(p); field.appendChild(wrap); return p;
+  });
+
+  var bot = el("div", "bot");
+  var count = el("span");
+  var mid = el("div", "mid");
+  var ttl = el("span", "ttl");
+  var more = el("button", "lnk", "View project");
+  more.type = "button";
+  mid.appendChild(ttl); mid.appendChild(more);
+  var link = el("a", "", LINK.text); link.href = LINK.href;
+  bot.appendChild(count); bot.appendChild(mid); bot.appendChild(link);
+  root.appendChild(bot);
+
+  var cdot = el("div", "cdot", "next");
+  root.appendChild(cdot);
+  if (matchMedia("(hover:hover) and (pointer:fine)").matches) {
+    root.classList.add("cx");
+    var lastLab = "next";
+    root.addEventListener("mousemove", function (e) {
+      var inStage = e.target.closest && e.target.closest(".stage");
+      var on = !openPage && inStage;
+      cdot.style.transform = "translate(" + e.clientX + "px," + e.clientY + "px)";
+      cdot.style.opacity = on ? 1 : 0;
+      var r = stage.getBoundingClientRect();
+      var w = innerWidth > 700 && (e.clientX - r.left) < r.width * 0.5 ? "back" : "next";
+      if (w !== lastLab) { cdot.textContent = w; lastLab = w; cdot.classList.toggle("bk", w === "back"); }
+    });
+    root.addEventListener("mouseleave", function () { cdot.style.opacity = 0; });
+  }
+
+  /* enlarged image view: click an image on a project page to see it big, click again (or press Esc) to close */
+  var lb = el("div", "lb"); lb.tabIndex = -1;
+  lb.setAttribute("role", "dialog"); lb.setAttribute("aria-label", "Enlarged image");
+  root.appendChild(lb);
+  var lbOpen = false, lbSrc = null, lbTimer = null;
+  function openLb(src, alt) {
+    clearTimeout(lbTimer);
+    lb.innerHTML = ""; lbSrc = src;
+    var g = media(src, alt);
+    lb.appendChild(g);
+    /* swap in the full-size file once it has loaded (skips phone .HEIC photos, which only work in their resized form) */
+    var hi = /\.heic(\?|$)/i.test(src) ? src : src.replace(/\/w\/\d+\/q\/\d+\/i\//, "/t/original/i/");
+    if (hi !== src && g.tagName === "IMG") {
+      var pre = new Image();
+      pre.onload = function () { if (lbSrc === src) g.src = hi; };
+      pre.src = hi;
+    }
+    lbOpen = true; lb.classList.add("open");
+    lb.focus({ preventScroll: true });
+  }
+  function closeLb() {
+    if (!lbOpen) return;
+    lbOpen = false; lbSrc = null; lb.classList.remove("open");
+    lbTimer = setTimeout(function () { lb.innerHTML = ""; }, 300);
+  }
+  lb.addEventListener("click", closeLb);
+
+  var pages = {}, openPage = null;
+  Object.keys(PROJECTS).forEach(function (id) {
+    var pr = PROJECTS[id];
+    var pj = el("div", "pj"); pj.setAttribute("role", "dialog");
+    pj.setAttribute("aria-label", pr.title);
+    var bar = el("div", "bar");
+    var back = el("button", "lnk", "Back to collage"); back.type = "button";
+    back.addEventListener("click", close); bar.appendChild(back);
+    var inn = el("div", "in");
+    var tx = el("div", "tx"); tx.appendChild(el("h2", "", pr.title));
+    if (pr.meta) tx.appendChild(el("p", "meta", pr.meta));
+    (pr.text || []).forEach(function (t) { tx.appendChild(el("p", "", t)); });
+    if (pr.links && pr.links.length) {
+      var pl = el("div", "pl");
+      pr.links.forEach(function (l) {
+        var a = el("a", "", l.text); a.href = l.href; a.target = "_blank"; a.rel = "noopener"; pl.appendChild(a);
+      });
+      tx.appendChild(pl);
+    }
+    var im = el("div", "im");
+    (pr.images || []).forEach(function (m) {
+      var f = el("figure", m.size === "h" ? "h" : "f");
+      var g = media(m.src, m.alt || pr.title);
+      if (g.tagName === "IMG") g.loading = "lazy";
+      f.tabIndex = 0; f.setAttribute("role", "button"); f.setAttribute("aria-label", "Enlarge image");
+      f.addEventListener("click", function () { openLb(m.src, m.alt || pr.title); });
+      f.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLb(m.src, m.alt || pr.title); }
+      });
+      f.appendChild(g); im.appendChild(f);
+    });
+    inn.appendChild(tx); inn.appendChild(im);
+    pj.appendChild(bar); pj.appendChild(inn);
+    pj.addEventListener("click", function (e) { e.stopPropagation(); });
+    stage.appendChild(pj); pages[id] = { el: pj, back: back };
+  });
+  document.body.appendChild(root);
+
+  function open(id) {
+    var pg = pages[id]; if (!pg) return;
+    openPage = pg; pg.el.scrollTop = 0; pg.el.classList.add("open");
+    root.classList.add("po"); cdot.style.opacity = 0;
+    pg.back.focus({ preventScroll: true });
+  }
+  function close() {
+    if (!openPage) return;
+    openPage.el.classList.remove("open"); openPage = null;
+    root.classList.remove("po");
+    more.focus({ preventScroll: true });
+  }
+  /* jump straight to a project and open its page (used by the menu and by #links) */
+  function goTo(i, id) {
+    if (openPage) { openPage.el.classList.remove("open"); openPage = null; root.classList.remove("po"); }
+    n = i + 1; show(); open(id);
+  }
+  more.addEventListener("click", function () { open(WORKS[n - 1].project); });
+  nm.addEventListener("click", function (e) { e.preventDefault(); close(); });
+
+  var n = 1;
+  function show() {
+    var logoAt = -1;
+    items.forEach(function (p, i) {
+      var on = i < n && i >= n - STACK;
+      p.classList.toggle("on", on);
+      if (envs[i]) {
+        envs[i].classList.toggle("on", on);
+        /* background videos only play while their project is showing */
+        var ev2 = envs[i].querySelector("video");
+        if (ev2) { if (on) ev2.play().catch(function () {}); else ev2.pause(); }
+      }
+      if (on && WORKS[i].logo) logoAt = i;
+      var v = p.querySelector("video");
+      if (v) { if (on) v.play().catch(function () {}); else v.pause(); }
+    });
+    /* the logo copy sits just above the latest logo:true image on screen, so later images can still cover it */
+    lgl.style.visibility = logoAt >= 0 ? "visible" : "hidden";
+    if (logoAt >= 0) lgl.style.zIndex = (logoAt + 1) * 2 + 1;
+    root.classList.toggle("hl", !!WORKS[n - 1].envUp);
+    count.textContent = n + " / " + items.length;
+    var id = WORKS[n - 1].project, pr = PROJECTS[id];
+    mid.style.visibility = pr ? "visible" : "hidden";
+    ttl.textContent = pr ? pr.title : "";
+  }
+  function next() { n = n >= items.length ? 1 : n + 1; show(); }
+  function prev() { n = n <= 1 ? items.length : n - 1; show(); }
+
+  stage.addEventListener("click", function (e) {
+    if (openPage) return;
+    var r = stage.getBoundingClientRect();
+    var back = innerWidth > 700 ? (e.clientX - r.left) < r.width * 0.5 : (e.clientY - r.top) < r.height * 0.15;
+    (back ? prev : next)();
+  });
+  var introOn = false;
+  /* left/right arrows are caught first and kept away from Cargo's own page-to-page arrow keys (which was sending you to the About page) */
+  function isArrow(e) { return e.key === "ArrowRight" || e.key === "ArrowLeft"; }
+  window.addEventListener("keydown", function (e) {
+    if (isArrow(e)) { e.preventDefault(); e.stopImmediatePropagation(); }
+    if (introOn) return;
+    if (lbOpen) { if (e.key === "Escape") closeLb(); return; }
+    if (openPage) { if (e.key === "Escape") close(); return; }
+    if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); next(); }
+    if (e.key === "ArrowLeft") prev();
+  }, true);
+  window.addEventListener("keyup", function (e) {
+    if (isArrow(e)) { e.preventDefault(); e.stopImmediatePropagation(); }
+  }, true);
+  var sx = null;
+  stage.addEventListener("touchstart", function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  stage.addEventListener("touchend", function (e) {
+    if (sx === null || openPage) { sx = null; return; }
+    var d = e.changedTouches[0].clientX - sx; sx = null;
+    if (Math.abs(d) > 40) (d < 0 ? next : prev)();
+  });
+  show();
+
+  /* ---------- opening screen ---------- */
+  if (INTRO && !DEEP_OK) (function () {
+    try {
+      if (INTRO_ONCE && sessionStorage.getItem("introSeen")) return;
+      sessionStorage.setItem("introSeen", "1");
+    } catch (err) {}
+    introOn = true;
+    var iv = el("div", "intro"), box = el("div", "ib");
+    if (LOGO) {
+      var il = new Image(); il.src = LOGO; il.alt = NAME; il.draggable = false;
+      il.style.cssText = "display:block;height:" + Math.round(LOGO_H * 1.7) + "px;width:auto;mix-blend-mode:multiply";
+      box.appendChild(il);
+    } else box.appendChild(el("div", "nm", NAME));
+    var NS = "http://www.w3.org/2000/svg";
+    var sv = document.createElementNS(NS, "svg"); sv.setAttribute("viewBox", "0 0 240 28"); sv.setAttribute("aria-hidden", "true");
+    var pa = document.createElementNS(NS, "path");
+    pa.setAttribute("d", "M3 17 C 26 6, 44 25, 72 15 S 118 5, 146 16 S 196 24, 220 11 S 232 14, 237 12");
+    pa.setAttribute("pathLength", "1");
+    sv.appendChild(pa); box.appendChild(sv); iv.appendChild(box);
+    document.body.appendChild(iv);
+
+    var t0 = performance.now(), done = false;
+    function finish() {
+      if (done) return; done = true; introOn = false;
+      iv.classList.add("out");
+      setTimeout(function () { if (iv.parentNode) iv.parentNode.removeChild(iv); }, 700);
+    }
+    /* leave once the line has finished drawing AND the first project (and its background) has loaded */
+    var first = [items[0].querySelector("img,video")];
+    if (envs[0]) first.push(envs[0].querySelector("img,video"));
+    var left = first.length;
+    function got() {
+      if (--left > 0) return;
+      setTimeout(finish, Math.max(0, INTRO_MIN - (performance.now() - t0)));
+    }
+    first.forEach(function (m) {
+      var isV = m.tagName === "VIDEO", ev = isV ? "loadeddata" : "load";
+      if (isV ? m.readyState >= 2 : m.complete) got();
+      else { m.addEventListener(ev, got, { once: true }); m.addEventListener("error", got, { once: true }); }
+    });
+    setTimeout(finish, INTRO_MAX);
+  })();
+  if (DEEP_OK) { for (var di = 0; di < WORKS.length; di++) if (WORKS[di].project === DEEP_ID) { goTo(di, DEEP_ID); break; } }
+  }
+
+  /* ====================== PHONE VERSION (scroll through) ====================== */
+  function runMobile() {
+    var LOGO_H = MOBILE_LOGO_H, TOP = MOBILE_TOP, BOT = MOBILE_BOT;
+  var path = location.pathname.replace(/\/+$/, "") || "/";
+  var isAbout = path === ABOUT_PATH;
+  if (!isAbout && path !== "/") return;
+  var REDUCE = matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+  function rgba(hex, a) {
+    hex = hex.replace("#", "");
+    if (hex.length === 3) hex = hex.replace(/(.)/g, "$1$1");
+    var n = parseInt(hex, 16);
+    return "rgba(" + ((n >> 16) & 255) + "," + ((n >> 8) & 255) + "," + (n & 255) + "," + a + ")";
+  }
+
+  /* ---------- styles ---------- */
+  var css = [
+    ".lp,.lp *{-webkit-tap-highlight-color:transparent}",
+    ".lp{position:fixed;inset:0;z-index:99999;background:" + BG + ";color:" + FG + ";font:14px/1.25 system-ui,sans-serif;overflow:hidden;--t:" + TOP + "px;--b:calc(" + BOT + "px + env(safe-area-inset-bottom,0px))}",
+    ".lp .top{position:absolute;left:0;right:0;top:0;height:var(--t);z-index:8;display:flex;align-items:center;justify-content:center;background:" + BG + ";transition:opacity .35s ease}",
+    ".lp.hl .top{opacity:0;pointer-events:none}.lp.po .top{opacity:1;pointer-events:auto}",
+    ".lp .bot{position:absolute;left:0;right:0;bottom:0;height:var(--b);z-index:7;display:flex;align-items:center;justify-content:space-between;gap:12px;box-sizing:border-box;padding:0 16px env(safe-area-inset-bottom,0px);background:" + BG + ";border-top:1px solid " + LINE + "}",
+    ".lp .nm{display:block;font-family:'Routed Gothic Wide',system-ui,sans-serif;font-size:20px;line-height:1;color:inherit;border:0}",
+    ".lp .nm img{display:block;height:" + LOGO_H + "px;width:auto;mix-blend-mode:multiply}",
+    ".lp a,.lp .lnk{position:relative;color:inherit;text-decoration:none;border:0;border-bottom:1px solid currentColor;font:inherit;background:none;padding:0 0 1px;cursor:pointer}",
+    ".lp a.nm{border:0;padding:0}",
+    ".lp a::after,.lp .lnk::after{content:'';position:absolute;inset:-12px -8px}",
+    ".lp a.nm::after{inset:-8px -16px}",
+    /* home: one scroll step per project */
+    "#sp .sc{position:absolute;inset:0;z-index:1;overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}",
+    "#sp .sc::-webkit-scrollbar{display:none}",
+    "#sp .ps{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden}",
+    "#sp .env{position:absolute;left:0;right:0;top:var(--t);bottom:var(--b);overflow:hidden;opacity:0;pointer-events:none}",
+    "#sp .env.up{top:0}",
+    "#sp .env img,#sp .env video{display:block;width:100%;height:100%;object-fit:cover}",
+    "#sp .env.spin img,#sp .env.spin video{position:absolute;left:50%;top:50%;width:var(--es,150vmax);height:var(--es,150vmax);max-width:none;object-fit:var(--ef,cover);transform:translate(-50%,-50%);animation:envspin var(--spin,150s) linear infinite}",
+    "@keyframes envspin{to{transform:translate(-50%,-50%) rotate(360deg)}}",
+    "#sp .cv{position:absolute;left:0;right:0;top:var(--t);bottom:calc(var(--b) + 60px);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;will-change:transform,opacity}",
+    "#sp .cv img,#sp .cv video{display:block;max-width:80vw;max-height:92%;width:auto;height:auto;object-fit:contain}",
+    "#sp .cv.wide img,#sp .cv.wide video{max-width:100vw}",
+    "#sp .cap{position:absolute;left:0;right:0;bottom:var(--b);height:64px;z-index:3;display:flex;align-items:flex-end;justify-content:center;gap:16px;box-sizing:border-box;padding:0 16px 16px;font-size:13px;opacity:0;background:linear-gradient(to top," + rgba(BG, 0.9) + " 45%," + rgba(BG, 0) + ")}",
+    "#sp .cap .t{max-width:56vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+    "#sp .hint{position:absolute;left:0;right:0;bottom:calc(var(--b) + 70px);z-index:6;text-align:center;font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.8;pointer-events:none;transition:opacity .4s ease}",
+    "#sp .hint span{display:inline-block;animation:bob 1.4s ease-in-out infinite}",
+    "@keyframes bob{50%{transform:translateY(5px)}}",
+    "#sp .hint.gone,#sp.po .hint{opacity:0}",
+    /* project page */
+    "#sp .pj{position:absolute;left:0;right:0;top:var(--t);bottom:var(--b);z-index:5;background:" + BG + ";overflow-y:auto;overscroll-behavior:contain;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s .3s}",
+    "#sp .pj.open{opacity:1;visibility:visible;transition:opacity .3s ease}",
+    "#sp .pj .bar{position:sticky;top:0;z-index:2;padding:14px 16px 10px;background:" + BG + "}",
+    "#sp .pj .in{padding:6px 16px 14vh}",
+    "#sp h2{font-size:24px;font-weight:500;margin:0 0 .4em;letter-spacing:-.01em}",
+    "#sp .meta{opacity:.6;margin:0 0 1.2em}",
+    "#sp .tx p{font-size:15px;line-height:1.5;margin:0 0 1em}",
+    "#sp .pl{display:flex;gap:22px;margin:1.2em 0;font-size:15px}",
+    "#sp .im{display:flex;flex-wrap:wrap;gap:10px;margin-top:1.4em}",
+    "#sp .im figure{margin:0;width:100%}#sp .im figure.h{width:calc(50% - 5px)}",
+    "#sp .im img,#sp .im video{display:block;width:100%;height:auto}",
+    "#sp .lb{position:absolute;inset:0;z-index:20;background:" + BG + ";display:flex;align-items:center;justify-content:center;touch-action:pinch-zoom pan-x pan-y;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s .25s}",
+    "#sp .lb.open{opacity:1;visibility:visible;transition:opacity .25s ease}",
+    "#sp .lb img,#sp .lb video{width:100vw;height:100%;object-fit:contain}",
+    /* about page */
+    "#ap .stage{position:absolute;top:var(--t);bottom:var(--b);left:0;right:0;z-index:1;overflow-y:auto;overscroll-behavior:contain}",
+    "#ap .in{padding:16px 16px 14vh}",
+    "#ap .role{opacity:.6;margin:0 0 1.2em}",
+    "#ap .tx p{font-size:15px;line-height:1.55;margin:0 0 1em}",
+    "#ap .im img{display:block;width:100%;height:auto;margin:1.4em 0}",
+    "#ap .ct{display:flex;flex-direction:column;align-items:flex-start;gap:16px;margin-top:1.6em;font-size:15px}",
+    "#ap .sw{display:flex;gap:8px;align-items:center}",
+    "#ap .sw button{width:24px;height:24px;border-radius:50%;border:1px solid " + LINE + ";padding:0;cursor:pointer}",
+    "#ap .sw button.sel{outline:2px solid " + FG + ";outline-offset:2px}",
+    /* opening screen */
+    ".intro{position:fixed;inset:0;z-index:100001;background:" + BG + ";color:" + FG + ";display:flex;align-items:center;justify-content:center;transition:opacity .6s ease}",
+    ".intro.out{opacity:0;pointer-events:none}",
+    ".intro .ib{display:flex;flex-direction:column;align-items:center;gap:16px;animation:introfade .6s ease both}",
+    ".intro .nm{font-family:'Routed Gothic Wide',system-ui,sans-serif;font-size:30px;line-height:1}",
+    ".intro svg{width:min(62vw,250px);height:auto;overflow:visible}",
+    ".intro path{fill:none;stroke:" + FG + ";stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:introdraw 1.9s cubic-bezier(.55,.1,.3,1) .45s forwards}",
+    "@keyframes introdraw{to{stroke-dashoffset:0}}@keyframes introfade{from{opacity:0}to{opacity:1}}",
+    "@media(prefers-reduced-motion:reduce){#sp .env.spin img,#sp .env.spin video,#sp .hint span{animation:none}.intro,#sp .pj,#sp .lb{transition:none}.intro path{animation:none;stroke-dashoffset:0}.intro .ib{animation:none}}"
+  ].join("");
+  var st = document.createElement("style"); st.textContent = css + MENU_CSS;
+  document.head.appendChild(st);
+  document.documentElement.style.background = BG; document.body.style.background = BG;
+
+  /* ---------- helpers ---------- */
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text) e.textContent = text;
+    return e;
+  }
+  /* images load lazily (only when you scroll near them) so the site stays light on mobile data; videos only play while on screen */
+  function mk(src, alt, lazy) {
+    var m;
+    if (/\.(mp4|webm|mov)(\?|$)/i.test(src)) {
+      m = document.createElement("video");
+      m.muted = true; m.loop = true; m.playsInline = true; m.preload = "none";
+      m.setAttribute("muted", ""); m.setAttribute("playsinline", "");
+      m.setAttribute("aria-label", alt || ""); m.src = src;
+    } else {
+      m = new Image(); m.alt = alt || "";
+      if (lazy) m.loading = "lazy";
+      m.decoding = "async"; m.src = src;
+    }
+    m.draggable = false; return m;
+  }
+  function topBar(root) {
+    var top = el("div", "top");
+    var nm = el("a", "nm", LOGO ? "" : NAME); nm.href = "/";
+    if (LOGO) {
+      var lg = new Image(); lg.src = LOGO; lg.alt = NAME; lg.draggable = false;
+      nm.appendChild(lg);
+    }
+    top.appendChild(nm); root.appendChild(top);
+    return nm;
+  }
+
+  /* ---------- about page ---------- */
+  if (isAbout) {
+    var aroot = el("div", "lp"); aroot.id = "ap";
+    topBar(aroot);
+    makeMenu(aroot, function (id) { return "/#" + id; }, null);
+    var astage = el("div", "stage");
+    var ain = el("div", "in");
+    var atx = el("div", "tx");
+    if (ABOUT.role) atx.appendChild(el("p", "role", ABOUT.role));
+    ABOUT.text.forEach(function (t) { atx.appendChild(el("p", "", t)); });
+    ain.appendChild(atx);
+    if (ABOUT.gif) {
+      var aim = el("div", "im"); var ag = new Image(); ag.src = ABOUT.gif; ag.alt = NAME; aim.appendChild(ag); ain.appendChild(aim);
+    }
+    var act = el("div", "ct");
+    if (ABOUT.email) { var aem = el("a", "", ABOUT.email); aem.href = "mailto:" + ABOUT.email; act.appendChild(aem); }
+    ABOUT.links.forEach(function (l) {
+      var a = el("a", "", l.text); a.href = l.href; a.target = "_blank"; a.rel = "noopener"; act.appendChild(a);
+    });
+    ain.appendChild(act);
+    astage.appendChild(ain); aroot.appendChild(astage);
+
+    var abot = el("div", "bot");
+    var ahome = el("a", "", "← Back to work"); ahome.href = "/";
+    /* colour swatches: tap one, then draw with your finger */
+    var cur = TRAIL_COLORS[0];
+    var sw = el("div", "sw"); sw.setAttribute("role", "group"); sw.setAttribute("aria-label", "Drawing colour");
+    TRAIL_COLORS.forEach(function (c, k) {
+      var b = el("button", k === 0 ? "sel" : ""); b.type = "button"; b.style.background = c;
+      b.setAttribute("aria-label", "Draw in " + c);
+      b.addEventListener("click", function () {
+        cur = c;
+        [].forEach.call(sw.children, function (x) { x.classList.remove("sel"); });
+        b.classList.add("sel");
+      });
+      sw.appendChild(b);
+    });
+    abot.appendChild(ahome); abot.appendChild(sw); aroot.appendChild(abot);
+    document.body.appendChild(aroot);
+
+    /* drawing trail that fades away (finger and mouse) */
+    if (!REDUCE) {
+      var cv = document.createElement("canvas");
+      cv.style.cssText = "position:fixed;inset:0;width:100%;height:100%;z-index:100000;pointer-events:none";
+      document.body.appendChild(cv);
+      var cx = cv.getContext("2d"), pts = [], dpr = window.devicePixelRatio || 1, running = false;
+      var fit = function () {
+        cv.width = innerWidth * dpr; cv.height = innerHeight * dpr;
+        cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      };
+      fit(); addEventListener("resize", fit);
+      var add = function (x, y) {
+        pts.push({ x: x, y: y, t: performance.now(), c: cur });
+        if (!running) { running = true; requestAnimationFrame(draw); }
+      };
+      var draw = function (now) {
+        cx.clearRect(0, 0, innerWidth, innerHeight);
+        pts = pts.filter(function (p) { return now - p.t < TRAIL_MS; });
+        cx.lineCap = "butt"; cx.lineJoin = "round";
+        for (var i = 1; i < pts.length - 1; i++) {
+          var a = pts[i - 1], b = pts[i], c = pts[i + 1];
+          if (b.t - a.t > 120 || c.t - b.t > 120) continue;
+          var al = Math.max(0, 1 - (now - b.t) / TRAIL_MS);
+          cx.globalAlpha = al * al;
+          cx.strokeStyle = b.c;
+          cx.lineWidth = 2 + 5 * al;
+          cx.beginPath();
+          cx.moveTo((a.x + b.x) / 2, (a.y + b.y) / 2);
+          cx.quadraticCurveTo(b.x, b.y, (b.x + c.x) / 2, (b.y + c.y) / 2);
+          cx.stroke();
+        }
+        if (pts.length) requestAnimationFrame(draw); else running = false;
+      };
+      addEventListener("mousemove", function (e) { add(e.clientX, e.clientY); });
+      addEventListener("touchmove", function (e) {
+        var t = e.touches[0]; if (t) add(t.clientX, t.clientY);
+      }, { passive: true });
+    }
+    return;
+  }
+
+  /* ---------- home page: scroll down through the projects ---------- */
+  var root = el("div", "lp"); root.id = "sp";
+  var nm = topBar(root);
+  var sc = el("div", "sc"); root.appendChild(sc);
+  var menu = makeMenu(root, function (id) { return "/#" + id; }, function (i, id) { goTo(i, id); });
+
+  function isWide(w) { return w.mode === "full" || !!(w.at && /vw$/.test(w.at.width || "") && parseFloat(w.at.width) >= 90); }
+
+  var secs = [];
+  WORKS.forEach(function (w, i) {
+    var pr = PROJECTS[w.project];
+    var s = el("section", "ps"); s.setAttribute("aria-label", w.alt || "");
+    var envEl = null, envM = null;
+    if (w.env) {
+      envEl = el("div", "env" + (w.envUp ? " up" : "") + (w.envSpin ? " spin" : ""));
+      if (w.envSpin) {
+        envEl.style.setProperty("--spin", w.envSpin + "s");
+        if (w.envSize) envEl.style.setProperty("--ef", "contain");
+      }
+      envM = mk(w.env, "", i > 1); envEl.appendChild(envM); s.appendChild(envEl);
+    }
+    var cv = el("div", "cv" + (isWide(w) ? " wide" : ""));
+    var cm = mk(w.src, w.alt, i > 1); cv.appendChild(cm); s.appendChild(cv);
+    var cap = el("div", "cap");
+    cap.appendChild(el("span", "t", pr ? pr.title : (w.alt || "")));
+    if (pr) { var more = el("button", "lnk", "View project"); more.type = "button"; cap.appendChild(more); }
+    s.appendChild(cap); sc.appendChild(s);
+    secs.push({
+      s: s, cv: cv, cm: cm, env: envEl, em: envM, cap: cap,
+      op: w.envOp != null ? w.envOp : 0.5, up: !!w.envUp, spin: !!(w.envSpin && w.envSize),
+      rot: (w.at && w.at.rot != null) ? w.at.rot : (w.rot || 0), zoom: Math.min(w.zoom || 1, 1), on: null
+    });
+  });
+
+  var hint = el("div", "hint"); hint.appendChild(el("span", "", "Scroll ↓")); root.appendChild(hint);
+  var bot = el("div", "bot");
+  var count = el("span"); count.textContent = "1 / " + secs.length;
+  var link = el("a", "", LINK.text); link.href = LINK.href;
+  bot.appendChild(count); bot.appendChild(link); root.appendChild(bot);
+
+  /* enlarged image view: tap an image on a project page, tap again to close (pinch to zoom works too) */
+  var lb = el("div", "lb"); lb.setAttribute("role", "dialog"); lb.setAttribute("aria-label", "Enlarged image");
+  root.appendChild(lb);
+  var lbOpen = false, lbSrc = null, lbTimer = null;
+  function openLb(src, alt) {
+    clearTimeout(lbTimer);
+    lb.innerHTML = ""; lbSrc = src;
+    var g = mk(src, alt, false); lb.appendChild(g);
+    if (g.tagName === "VIDEO") { g.autoplay = true; g.play().catch(function () {}); }
+    var hi = /\.heic(\?|$)/i.test(src) ? src : src.replace(/\/w\/\d+\/q\/\d+\/i\//, "/t/original/i/");
+    if (hi !== src && g.tagName === "IMG") {
+      var pre = new Image();
+      pre.onload = function () { if (lbSrc === src) g.src = hi; };
+      pre.src = hi;
+    }
+    lbOpen = true; lb.classList.add("open");
+  }
+  function closeLb() {
+    if (!lbOpen) return;
+    lbOpen = false; lbSrc = null; lb.classList.remove("open");
+    lbTimer = setTimeout(function () { lb.innerHTML = ""; }, 300);
+  }
+  lb.addEventListener("click", closeLb);
+
+  var pages = {}, openPage = null;
+  Object.keys(PROJECTS).forEach(function (id) {
+    var pr = PROJECTS[id];
+    var pj = el("div", "pj"); pj.setAttribute("role", "dialog"); pj.setAttribute("aria-label", pr.title);
+    var bar = el("div", "bar");
+    var back = el("button", "lnk", "Back to scroll"); back.type = "button";
+    back.addEventListener("click", closePage); bar.appendChild(back);
+    var inn = el("div", "in");
+    var tx = el("div", "tx"); tx.appendChild(el("h2", "", pr.title));
+    if (pr.meta) tx.appendChild(el("p", "meta", pr.meta));
+    (pr.text || []).forEach(function (t) { tx.appendChild(el("p", "", t)); });
+    if (pr.links && pr.links.length) {
+      var pl = el("div", "pl");
+      pr.links.forEach(function (l) {
+        var a = el("a", "", l.text); a.href = l.href; a.target = "_blank"; a.rel = "noopener"; pl.appendChild(a);
+      });
+      tx.appendChild(pl);
+    }
+    var im = el("div", "im");
+    (pr.images || []).forEach(function (m) {
+      var f = el("figure", m.size === "h" ? "h" : "f");
+      var g = mk(m.src, m.alt || pr.title, true);
+      if (g.tagName === "VIDEO") { g.autoplay = true; g.preload = "metadata"; }
+      f.addEventListener("click", function () { openLb(m.src, m.alt || pr.title); });
+      f.appendChild(g); im.appendChild(f);
+    });
+    inn.appendChild(tx); inn.appendChild(im);
+    pj.appendChild(bar); pj.appendChild(inn);
+    root.appendChild(pj); pages[id] = { el: pj, back: back };
+  });
+  document.body.appendChild(root);
+
+  function openProject(id) {
+    var pg = pages[id]; if (!pg) return;
+    openPage = pg; pg.el.scrollTop = 0; pg.el.classList.add("open");
+    root.classList.add("po");
+  }
+  function closePage() {
+    if (!openPage) return;
+    openPage.el.classList.remove("open"); openPage = null;
+    root.classList.remove("po");
+  }
+  /* jump straight to a project and open its page (used by the menu and by #links) */
+  function goTo(i, id) {
+    closePage();
+    sc.scrollTo({ top: i * (sc.clientHeight || innerHeight), behavior: "auto" });
+    frame(); openProject(id);
+  }
+  /* tap a project (its image or "View project") to open its page */
+  sc.addEventListener("click", function (e) {
+    if (openPage) return;
+    var sec = e.target.closest ? e.target.closest(".ps") : null; if (!sec) return;
+    var i = [].indexOf.call(sc.children, sec);
+    if (i === idx && PROJECTS[WORKS[i].project]) openProject(WORKS[i].project);
+  });
+  /* tap the logo: close an open project page, otherwise glide back to the first project */
+  nm.addEventListener("click", function (e) {
+    e.preventDefault();
+    if (lbOpen) { closeLb(); return; }
+    if (openPage) closePage(); else sc.scrollTo({ top: 0, behavior: REDUCE ? "auto" : "smooth" });
+  });
+  document.addEventListener("keydown", function (e) {
+    if (introOn) return;
+    if (e.key === "Escape") { if (lbOpen) closeLb(); else closePage(); }
+  });
+
+  /* ---------- scroll-driven animation ---------- */
+  var idx = 0, raf = 0, introOn = false;
+  function ease(x) { x = x < 0 ? 0 : x > 1 ? 1 : x; return x * x * (3 - 2 * x); }
+  function setMedia(s, on) {
+    [s.cm, s.em].forEach(function (m) {
+      if (m && m.tagName === "VIDEO") { if (on) m.play().catch(function () {}); else m.pause(); }
+    });
+    if (!on) { s.cv.style.opacity = 0; s.cap.style.opacity = 0; if (s.env) s.env.style.opacity = 0; }
+  }
+  function frame() {
+    raf = 0;
+    var H = sc.clientHeight || innerHeight, top = sc.scrollTop;
+    var cur = Math.max(0, Math.min(secs.length - 1, Math.round(top / H)));
+    secs.forEach(function (s, i) {
+      var t = i - top / H, a = Math.abs(t), on = a < 1;
+      if (s.on !== on) { s.on = on; setMedia(s, on); }
+      if (!on) return;
+      /* the cover rises into place, straightens and grows as its project arrives, then drifts away and fades as you scroll past */
+      s.cv.style.opacity = ease(1 - a * 1.35);
+      var ty = REDUCE ? 0 : t * H * 0.2;
+      var scl = REDUCE ? s.zoom : s.zoom * (1 - 0.08 * Math.min(a, 1));
+      var rot = REDUCE ? s.rot : s.rot - t * 5;
+      s.cv.style.transform = "translate3d(0," + ty.toFixed(1) + "px,0) rotate(" + rot.toFixed(2) + "deg) scale(" + scl.toFixed(4) + ")";
+      if (s.env) s.env.style.opacity = s.op * ease(1 - a * 1.2);
+      s.cap.style.opacity = ease(1 - a * 2.2);
+      s.cap.style.transform = REDUCE ? "" : "translateY(" + (t * 24).toFixed(1) + "px)";
+    });
+    if (cur !== idx) idx = cur;
+    count.textContent = (idx + 1) + " / " + secs.length;
+    root.classList.toggle("hl", !!secs[idx].up);
+    if (top > 12) hint.classList.add("gone");
+  }
+  function queue() { if (!raf) raf = requestAnimationFrame(frame); }
+  function sizeSpin() {
+    var sh = innerHeight - TOP - BOT;
+    secs.forEach(function (s) {
+      if (s.spin) s.env.style.setProperty("--es", Math.round(Math.min(innerWidth * 1.2, sh)) + "px");
+    });
+  }
+  sc.addEventListener("scroll", queue, { passive: true });
+  addEventListener("resize", function () { sizeSpin(); queue(); });
+  sizeSpin(); frame();
+
+  /* ---------- opening screen ---------- */
+  if (INTRO && !DEEP_OK) (function () {
+    try {
+      if (INTRO_ONCE && sessionStorage.getItem("introSeen")) return;
+      sessionStorage.setItem("introSeen", "1");
+    } catch (err) {}
+    introOn = true;
+    var iv = el("div", "intro"), box = el("div", "ib");
+    if (LOGO) {
+      var il = new Image(); il.src = LOGO; il.alt = NAME; il.draggable = false;
+      il.style.cssText = "display:block;height:" + Math.round(LOGO_H * 1.7) + "px;width:auto;mix-blend-mode:multiply";
+      box.appendChild(il);
+    } else box.appendChild(el("div", "nm", NAME));
+    var NS = "http://www.w3.org/2000/svg";
+    var sv = document.createElementNS(NS, "svg"); sv.setAttribute("viewBox", "0 0 240 28"); sv.setAttribute("aria-hidden", "true");
+    var pa = document.createElementNS(NS, "path");
+    pa.setAttribute("d", "M3 17 C 26 6, 44 25, 72 15 S 118 5, 146 16 S 196 24, 220 11 S 232 14, 237 12");
+    pa.setAttribute("pathLength", "1");
+    sv.appendChild(pa); box.appendChild(sv); iv.appendChild(box);
+    document.body.appendChild(iv);
+
+    var t0 = performance.now(), done = false;
+    function finish() {
+      if (done) return; done = true; introOn = false;
+      iv.classList.add("out");
+      setTimeout(function () { if (iv.parentNode) iv.parentNode.removeChild(iv); }, 700);
+    }
+    /* leave once the line has finished drawing AND the first project (and its background) has loaded */
+    var first = [secs[0].cm];
+    if (secs[0].em) first.push(secs[0].em);
+    var left = first.length;
+    function got() {
+      if (--left > 0) return;
+      setTimeout(finish, Math.max(0, INTRO_MIN - (performance.now() - t0)));
+    }
+    first.forEach(function (m) {
+      var isV = m.tagName === "VIDEO", ev = isV ? "loadeddata" : "load";
+      if (isV ? m.readyState >= 2 : m.complete) got();
+      else { m.addEventListener(ev, got, { once: true }); m.addEventListener("error", got, { once: true }); }
+    });
+    setTimeout(finish, INTRO_MAX);
+    /* hold the page still under the opening screen */
+    sc.style.overflow = "hidden";
+    var unlock = setInterval(function () { if (!introOn) { sc.style.overflow = ""; clearInterval(unlock); } }, 100);
+  })();
+  if (DEEP_OK) { for (var di = 0; di < WORKS.length; di++) if (WORKS[di].project === DEEP_ID) { goTo(di, DEEP_ID); break; } }
+  }
+
+  if (PHONE) runMobile(); else runDesktop();
+});
+</script>
